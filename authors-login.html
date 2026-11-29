@@ -1,1 +1,837 @@
+<!DOCTYPE html>
+<html lang="en">
 
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Authors Login | W-LITTERA</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+    <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;600&family=Cormorant+Garamond:ital,wght@0,400;0,600;1,400&family=Lora:ital,wght@0,400;0,500;1,400&display=swap" rel="stylesheet">
+
+    <link rel="stylesheet" href="style.css">
+
+    <style>
+        /* AUTHORS LOGIN PAGE */
+
+        .authors-login-main {
+            flex: 1;
+            width: 100%;
+            background-color: #f4f1eb;
+            color: #263746;
+            padding: 55px 20px 70px;
+        }
+
+        .authors-login-container {
+            width: 100%;
+            max-width: 850px;
+            margin: 0 auto;
+        }
+
+        .authors-login-heading {
+            text-align: center;
+            margin-bottom: 35px;
+        }
+
+        .authors-login-heading h1 {
+            font-family: "Cormorant Garamond", serif;
+            font-size: 42px;
+            font-weight: 600;
+            color: #183856;
+            margin-bottom: 10px;
+        }
+
+        .authors-login-heading p {
+            font-family: "Lora", serif;
+            font-size: 15px;
+            line-height: 1.7;
+            color: #596675;
+        }
+
+        .authors-login-section {
+            background: #ffffff;
+            border: 1px solid #ddd8cf;
+            border-radius: 8px;
+            padding: 32px 38px;
+            margin-bottom: 25px;
+            box-shadow: 0 3px 12px rgba(0, 0, 0, 0.04);
+        }
+
+        .authors-login-section h2 {
+            font-family: "Cormorant Garamond", serif;
+            font-size: 27px;
+            color: #183856;
+            margin: 0 0 15px;
+        }
+
+        .authors-login-section p {
+            font-family: "Lora", serif;
+            font-size: 14px;
+            line-height: 1.7;
+            color: #596675;
+        }
+
+        .authors-login-form {
+            margin-top: 22px;
+        }
+
+        .authors-login-form label {
+            display: block;
+            font-family: "Lora", serif;
+            font-size: 14px;
+            font-weight: 500;
+            color: #263746;
+            margin-bottom: 8px;
+        }
+
+        .authors-login-form input {
+            display: block;
+            width: 100%;
+            box-sizing: border-box;
+            padding: 13px 14px;
+            border: 1px solid #cfcac1;
+            border-radius: 5px;
+            background: #fff;
+            color: #263746;
+            font-family: "Lora", serif;
+            font-size: 15px;
+            margin-bottom: 18px;
+        }
+
+        .authors-login-form input:focus {
+            outline: 2px solid #8da3b7;
+            outline-offset: 1px;
+        }
+
+        .authors-login-button {
+            display: inline-block;
+            border: none;
+            border-radius: 5px;
+            padding: 12px 25px;
+            background: #183856;
+            color: #fff;
+            font-family: "Lora", serif;
+            font-size: 14px;
+            cursor: pointer;
+            transition: background 0.2s ease;
+        }
+
+        .authors-login-button:hover {
+            background: #284f70;
+        }
+
+        .authors-login-button:disabled {
+            opacity: 0.6;
+            cursor: not-allowed;
+        }
+
+        .authors-login-message {
+            display: none;
+            margin-top: 20px;
+            padding: 13px 15px;
+            border-radius: 5px;
+            font-family: "Lora", serif;
+            font-size: 14px;
+            line-height: 1.6;
+        }
+
+        .authors-login-message.visible {
+            display: block;
+        }
+
+        .authors-login-message.success {
+            background: #edf5ed;
+            border: 1px solid #c6ddc6;
+            color: #28552c;
+        }
+
+        .authors-login-message.error {
+            background: #f9eeee;
+            border: 1px solid #e5caca;
+            color: #8a3030;
+        }
+
+        .authors-login-message.info {
+            background: #eef3f7;
+            border: 1px solid #cbd8e2;
+            color: #28445b;
+        }
+
+        .works-list {
+            margin-top: 25px;
+        }
+
+        .work-item {
+            padding: 20px 0;
+            border-bottom: 1px solid #e4e0d8;
+        }
+
+        .work-item:last-child {
+            border-bottom: none;
+        }
+
+        .work-title {
+            font-family: "Cormorant Garamond", serif;
+            font-size: 23px;
+            font-weight: 600;
+            color: #183856;
+            margin-bottom: 9px;
+            overflow-wrap: anywhere;
+        }
+
+        .work-details {
+            font-family: "Lora", serif;
+            font-size: 13px;
+            line-height: 1.8;
+            color: #596675;
+        }
+
+        .work-delete-button {
+            margin-top: 13px;
+            padding: 8px 17px;
+            border: 1px solid #a34a4a;
+            border-radius: 4px;
+            background: #fff;
+            color: #963d3d;
+            font-family: "Lora", serif;
+            font-size: 13px;
+            cursor: pointer;
+        }
+
+        .work-delete-button:hover {
+            background: #f9eeee;
+        }
+
+        .work-delete-button:disabled {
+            opacity: 0.6;
+            cursor: not-allowed;
+        }
+
+        .published-label {
+            display: inline-block;
+            margin-left: 6px;
+            color: #28552c;
+            font-weight: 600;
+        }
+
+        .authors-login-back {
+            display: inline-block;
+            margin-top: 20px;
+            color: #183856;
+            font-family: "Lora", serif;
+            font-size: 14px;
+            text-decoration: underline;
+        }
+
+        @media (max-width: 700px) {
+
+            .authors-login-main {
+                padding: 35px 15px 50px;
+            }
+
+            .authors-login-heading h1 {
+                font-size: 34px;
+            }
+
+            .authors-login-section {
+                padding: 24px 20px;
+            }
+
+            .authors-login-section h2 {
+                font-size: 24px;
+            }
+
+            .work-title {
+                font-size: 21px;
+            }
+
+            .authors-login-button {
+                width: 100%;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <!-- HEADER -->
+    <header class="navbar">
+
+        <div class="logo-container">
+
+            <svg class="quill-icon"
+                 viewBox="0 0 64 64"
+                 fill="none"
+                 xmlns="http://www.w3.org/2000/svg">
+
+                <path d="M56 6C42 8 24 22 14 44L8 58L11 59L17 46C22 46 31 44 39 36C48 27 54 15 56 6Z"
+                      fill="white"/>
+
+                <path d="M14 44C23 32 36 20 53 9"
+                      stroke="#183856"
+                      stroke-width="1.5"
+                      stroke-linecap="round"/>
+
+                <path d="M26 35L32 34M33 27L40 26"
+                      stroke="#183856"
+                      stroke-width="1.5"
+                      stroke-linecap="round"/>
+
+            </svg>
+
+            <span class="logo-text">W-LITTERA</span>
+
+        </div>
+
+        <div class="header-divider"></div>
+
+        <nav class="nav-links">
+            <a href="index.html">Home</a>
+            <a href="#">About</a>
+            <a href="#">Current Issue</a>
+            <a href="#">Archive</a>
+            <a href="#">Authors</a>
+            <a href="submit.html">Submit</a>
+            <a href="authors-login.html" class="authors-login active">Authors Login</a>
+        </nav>
+
+    </header>
+
+
+    <!-- MAIN CONTENT -->
+    <main class="authors-login-main">
+
+        <div class="authors-login-container">
+
+            <div class="authors-login-heading">
+                <h1>Authors Login</h1>
+                <p>
+                    View your submitted works and manage deletion requests.
+                </p>
+            </div>
+
+
+            <!-- EMAIL LOGIN SECTION -->
+            <section id="loginSection" class="authors-login-section">
+
+                <h2>Your Submissions</h2>
+
+                <p>
+                    Enter the email address used when submitting your works.
+                    You will be able to view your submissions and request
+                    the deletion of unpublished works.
+                </p>
+
+                <form id="authorsLoginForm" class="authors-login-form">
+
+                    <label for="authorEmail">
+                        Email Address
+                    </label>
+
+                    <input
+                        type="email"
+                        id="authorEmail"
+                        name="email"
+                        placeholder="Enter your email address"
+                        required
+                        autocomplete="email"
+                    >
+
+                    <button
+                        type="submit"
+                        id="loadWorksButton"
+                        class="authors-login-button">
+                        View My Works
+                    </button>
+
+                </form>
+
+                <div
+                    id="loginMessage"
+                    class="authors-login-message"
+                    role="status"
+                    aria-live="polite">
+                </div>
+
+                <div id="worksList" class="works-list"></div>
+
+            </section>
+
+
+            <!-- DELETION CONFIRMATION SECTION -->
+            <section
+                id="confirmationSection"
+                class="authors-login-section"
+                hidden>
+
+                <h2>Confirm Work Deletion</h2>
+
+                <p>
+                    You have requested the deletion of a literary work
+                    submitted to W-LITTERA.
+                </p>
+
+                <p>
+                    Clicking the confirmation button below will permanently
+                    delete the selected unpublished work from our database.
+                    This action cannot be undone.
+                </p>
+
+                <p>
+                    Opening this page has not deleted anything.
+                    Deletion will take place only after you explicitly
+                    confirm it below.
+                </p>
+
+                <button
+                    type="button"
+                    id="confirmDeleteButton"
+                    class="authors-login-button">
+                    Confirm Deletion
+                </button>
+
+                <div
+                    id="confirmationMessage"
+                    class="authors-login-message"
+                    role="status"
+                    aria-live="polite">
+                </div>
+
+                <a href="authors-login.html" class="authors-login-back">
+                    Return to Authors Login
+                </a>
+
+            </section>
+
+        </div>
+
+    </main>
+
+
+    <!-- FOOTER -->
+    <footer class="bottom-bar">
+
+        <div class="news-item">
+
+            <span class="news-label">News:</span>
+
+            Welcome to W-LITTERA. We invite authors from around
+            the world to share their poetry and prose.
+
+        </div>
+
+        <div class="footer-sep">|</div>
+
+        <div class="footer-italic">
+            Literature unites us.
+        </div>
+
+        <div class="footer-sep">|</div>
+
+        <div class="footer-italic">
+            Designed and developed with the support of ChatGPT (OpenAI).
+        </div>
+
+        <div class="footer-sep">|</div>
+
+        <div class="editor-login">
+            <a href="#">Editor Login</a>
+        </div>
+
+    </footer>
+
+
+    <!-- AUTHORS LOGIN SCRIPT -->
+    <script>
+
+        const API_URL =
+            "https://w-littera-api.novaelitterature.workers.dev";
+
+
+        const loginSection =
+            document.getElementById("loginSection");
+
+        const confirmationSection =
+            document.getElementById("confirmationSection");
+
+        const loginForm =
+            document.getElementById("authorsLoginForm");
+
+        const emailInput =
+            document.getElementById("authorEmail");
+
+        const loadWorksButton =
+            document.getElementById("loadWorksButton");
+
+        const loginMessage =
+            document.getElementById("loginMessage");
+
+        const worksList =
+            document.getElementById("worksList");
+
+        const confirmDeleteButton =
+            document.getElementById("confirmDeleteButton");
+
+        const confirmationMessage =
+            document.getElementById("confirmationMessage");
+
+
+        function showMessage(element, message, type) {
+
+            element.textContent = message;
+            element.className =
+                "authors-login-message visible " + type;
+
+        }
+
+
+        function clearMessage(element) {
+
+            element.textContent = "";
+            element.className = "authors-login-message";
+
+        }
+
+
+        function formatDate(dateValue) {
+
+            if (!dateValue) {
+                return "Date unavailable";
+            }
+
+            const date = new Date(
+                dateValue.includes("Z") || dateValue.includes("+")
+                    ? dateValue
+                    : dateValue.replace(" ", "T") + "Z"
+            );
+
+            if (Number.isNaN(date.getTime())) {
+                return dateValue;
+            }
+
+            return new Intl.DateTimeFormat("en", {
+                year: "numeric",
+                month: "long",
+                day: "numeric"
+            }).format(date);
+
+        }
+
+
+        function createWorkItem(work, email) {
+
+            const item = document.createElement("div");
+            item.className = "work-item";
+
+            const title = document.createElement("div");
+            title.className = "work-title";
+            title.textContent = work.title || "Untitled work";
+
+            const details = document.createElement("div");
+            details.className = "work-details";
+
+            details.textContent =
+                "Type: " + (work.work_type || "Not specified") +
+                " | Submitted: " + formatDate(work.submitted_at) +
+                " | Status: " + (work.status || "Unknown");
+
+            item.appendChild(title);
+            item.appendChild(details);
+
+            const isPublished =
+                Number(work.is_published) === 1;
+
+            if (isPublished) {
+
+                const publishedLabel =
+                    document.createElement("span");
+
+                publishedLabel.className = "published-label";
+                publishedLabel.textContent = "Published";
+
+                details.appendChild(publishedLabel);
+
+            } else {
+
+                const deleteButton =
+                    document.createElement("button");
+
+                deleteButton.type = "button";
+                deleteButton.className = "work-delete-button";
+                deleteButton.textContent = "Delete";
+
+                deleteButton.addEventListener("click", async () => {
+
+                    const confirmed = window.confirm(
+                        "Request deletion of this work?\n\n" +
+                        "A confirmation link will be sent to your email address."
+                    );
+
+                    if (!confirmed) {
+                        return;
+                    }
+
+                    deleteButton.disabled = true;
+                    deleteButton.textContent = "Sending request...";
+
+                    try {
+
+                        const response = await fetch(
+                            API_URL + "/author-delete-request",
+                            {
+                                method: "POST",
+                                headers: {
+                                    "Content-Type": "application/json"
+                                },
+                                body: JSON.stringify({
+                                    email: email,
+                                    submission_id: work.id
+                                })
+                            }
+                        );
+
+                        const data = await response.json();
+
+                        if (!response.ok || !data.success) {
+
+                            throw new Error(
+                                data.error ||
+                                "Could not send the deletion request."
+                            );
+
+                        }
+
+                        showMessage(
+                            loginMessage,
+                            "A deletion confirmation email has been sent to " +
+                            email +
+                            ". Please open the link in that email to continue. " +
+                            "The work has not been deleted yet.",
+                            "success"
+                        );
+
+                        deleteButton.textContent = "Request sent";
+
+                    } catch (error) {
+
+                        showMessage(
+                            loginMessage,
+                            error.message ||
+                            "An error occurred while sending the request.",
+                            "error"
+                        );
+
+                        deleteButton.disabled = false;
+                        deleteButton.textContent = "Delete";
+
+                    }
+
+                });
+
+                item.appendChild(deleteButton);
+
+            }
+
+            return item;
+
+        }
+
+
+        async function loadWorks(email) {
+
+            clearMessage(loginMessage);
+            worksList.replaceChildren();
+
+            loadWorksButton.disabled = true;
+            loadWorksButton.textContent = "Loading...";
+
+            try {
+
+                const response = await fetch(
+                    API_URL + "/author-works-list",
+                    {
+                        method: "POST",
+                        headers: {
+                            "Content-Type": "application/json"
+                        },
+                        body: JSON.stringify({
+                            email: email
+                        })
+                    }
+                );
+
+                const data = await response.json();
+
+                if (!response.ok || !data.success) {
+
+                    throw new Error(
+                        data.error ||
+                        "Could not retrieve your submitted works."
+                    );
+
+                }
+
+                if (!data.works || data.works.length === 0) {
+
+                    showMessage(
+                        loginMessage,
+                        "No submitted works were found for this email address.",
+                        "info"
+                    );
+
+                    return;
+
+                }
+
+                showMessage(
+                    loginMessage,
+                    "Your submitted works are listed below.",
+                    "success"
+                );
+
+                data.works.forEach(work => {
+
+                    const item = createWorkItem(work, email);
+                    worksList.appendChild(item);
+
+                });
+
+            } catch (error) {
+
+                showMessage(
+                    loginMessage,
+                    error.message ||
+                    "An error occurred while retrieving your works.",
+                    "error"
+                );
+
+            } finally {
+
+                loadWorksButton.disabled = false;
+                loadWorksButton.textContent = "View My Works";
+
+            }
+
+        }
+
+
+        loginForm.addEventListener("submit", async (event) => {
+
+            event.preventDefault();
+
+            const email = emailInput.value.trim();
+
+            if (!email) {
+                showMessage(
+                    loginMessage,
+                    "Please enter your email address.",
+                    "error"
+                );
+                return;
+            }
+
+            await loadWorks(email);
+
+        });
+
+
+        // Check whether this page was opened through a deletion link.
+        const urlParameters = new URLSearchParams(
+            window.location.search
+        );
+
+        const deletionToken = urlParameters.get("confirm");
+
+
+        if (deletionToken !== null) {
+
+            loginSection.hidden = true;
+            confirmationSection.hidden = false;
+
+            if (!/^[a-fA-F0-9]{64}$/.test(deletionToken)) {
+
+                confirmDeleteButton.disabled = true;
+
+                showMessage(
+                    confirmationMessage,
+                    "This confirmation link is invalid. Please return to Authors Login and request deletion again.",
+                    "error"
+                );
+
+            }
+
+        }
+
+
+        // Deletion happens only after the author clicks this button.
+        confirmDeleteButton.addEventListener("click", async () => {
+
+            if (!deletionToken ||
+                !/^[a-fA-F0-9]{64}$/.test(deletionToken)) {
+
+                return;
+
+            }
+
+            clearMessage(confirmationMessage);
+
+            confirmDeleteButton.disabled = true;
+            confirmDeleteButton.textContent = "Processing...";
+
+            try {
+
+                const response = await fetch(
+                    API_URL + "/author-delete-confirm",
+                    {
+                        method: "POST",
+                        headers: {
+                            "Content-Type": "application/json"
+                        },
+                        body: JSON.stringify({
+                            token: deletionToken
+                        })
+                    }
+                );
+
+                const data = await response.json();
+
+                if (!response.ok || !data.success) {
+
+                    throw new Error(
+                        data.error ||
+                        "The work could not be deleted."
+                    );
+
+                }
+
+                showMessage(
+                    confirmationMessage,
+                    "The work has been successfully deleted from W-LITTERA.",
+                    "success"
+                );
+
+                confirmDeleteButton.hidden = true;
+
+            } catch (error) {
+
+                showMessage(
+                    confirmationMessage,
+                    error.message ||
+                    "The confirmation failed. If the link has expired, return to Authors Login and request deletion again.",
+                    "error"
+                );
+
+                confirmDeleteButton.disabled = false;
+                confirmDeleteButton.textContent = "Confirm Deletion";
+
+            }
+
+        });
+
+    </script>
+
+</body>
+</html>
