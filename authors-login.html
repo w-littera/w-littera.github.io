@@ -319,11 +319,7 @@
 
                 <h2>Your Submissions</h2>
 
-                <p>
-                    Enter the email address used when submitting your works. 
-                    You will be able to view your submissions and their status, 
-                    and request the deletion of unpublished works.
-                </p>
+               
 
                 <form id="authorsLoginForm" class="authors-login-form">
 
@@ -357,6 +353,11 @@
                 </div>
 
                 <div id="worksList" class="works-list"></div>
+               <p id="deletionInfo" class="deletion-info" hidden>
+                    Important: To permanently delete a selected unpublished work,
+                    you must confirm the deletion using the link sent to your email
+                    address. The work will not be deleted until you confirm.
+                </p>
 
             </section>
 
@@ -686,11 +687,14 @@
 
                 }
 
-                showMessage(
+               showMessage(
                     loginMessage,
                     "Your submitted works are listed below.",
                     "success"
                 );
+
+                loginForm.hidden = true;
+                document.getElementById("deletionInfo").hidden = false;
 
                 data.works.forEach(work => {
 
