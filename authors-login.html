@@ -36,6 +36,7 @@
             margin-bottom: 35px;
         }
 
+        
         .authors-login-heading h1 {
             font-family: "Cormorant Garamond", serif;
             font-size: 42px;
@@ -362,6 +363,22 @@
             </section>
 
 
+            <!-- DELETION REQUEST SUCCESS -->
+<section id="deletionRequestSuccess" class="authors-login-section" hidden>
+
+    <h2>Deletion Request Sent</h2>
+
+    <p>
+        A confirmation link has been sent to your email address.
+    </p>
+
+    <p>
+        Your work will be permanently deleted only after you confirm
+        the request using the link in the email.
+    </p>
+
+</section>
+
             <!-- DELETION CONFIRMATION SECTION -->
             <section
                 id="confirmationSection"
@@ -605,16 +622,17 @@
 
                         }
 
-                        showMessage(
-                            loginMessage,
-                            "A deletion confirmation email has been sent to " +
-                            email +
-                            ". Please open the link in that email to continue. " +
-                            "The work has not been deleted yet.",
-                            "success"
-                        );
+                        // Hide the login form and the list of submitted works.
+                        loginSection.hidden = true;
 
-                        deleteButton.textContent = "Request sent";
+                        // Display the deletion request success message.
+                        document.getElementById("deletionRequestSuccess").hidden = false;
+
+                        // Scroll to the success message.
+                      document.getElementById("deletionRequestSuccess").scrollIntoView({
+    behavior: "smooth",
+    block: "center"
+});
 
                     } catch (error) {
 
