@@ -75,6 +75,21 @@
                 </p>
             </div>
 
+                        <!-- SUCCESS MESSAGE -->
+            <section id="submissionSuccess" class="form-section" hidden>
+
+                <h2>Thank You for Your Submission!</h2>
+
+                <p>
+                    Your work(s) have been successfully submitted
+                    to W-LITTERA.
+                </p>
+
+                <p>
+                    Thank you for sharing your writing with us.
+                </p>
+
+            </section>
 
             <!-- PART 1: EMAIL AND NUMBER OF WORKS -->
             <section class="form-section">
@@ -975,12 +990,23 @@ if (processedAuthorPhoto) {
         // 3. Save all submitted works.
         const result = await submitWorks();
 
-        alert(
-            `Your works have been submitted successfully. ` +
-            `${result.saved_count} work(s) received.`
-        );
+              // Hide the completed submission form.
+        document.querySelector(".submit-container").querySelectorAll(
+            ".form-section, .submit-actions"
+        ).forEach(section => {
+            section.hidden = true;
+        });
 
-        submitButton.textContent = "Submitted";
+        // Display the success message.
+        document.getElementById("submissionSuccess").hidden = false;
+
+        // Scroll to the confirmation message.
+        document.getElementById("submissionSuccess").scrollIntoView({
+            behavior: "smooth",
+            block: "center"
+        });
+
+       
 
     } catch (error) {
 
