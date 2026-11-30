@@ -351,10 +351,7 @@
 
                 <h2>Editor Access</h2>
 
-                <p>
-                    Enter your registered editor email address to access
-                    pending submissions.
-                </p>
+               
 
                 <form id="editorLoginForm" class="editor-login-form">
 
@@ -531,10 +528,10 @@
             const author = document.createElement("div");
             author.className = "editor-work-author";
 
-            author.textContent =
-                [work.first_name, work.last_name]
-                    .filter(Boolean)
-                    .join(" ") || "Author unavailable";
+           author.textContent =
+    [work.author_first_name, work.author_last_name]
+        .filter(Boolean)
+        .join(" ") || "Author unavailable";
 
 
             const title = document.createElement("h3");
