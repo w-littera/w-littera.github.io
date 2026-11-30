@@ -1,0 +1,804 @@
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Editor Login | W-LITTERA</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+    <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;600&family=Cormorant+Garamond:ital,wght@0,400;0,600;1,400&family=Lora:ital,wght@0,400;0,500;1,400&display=swap" rel="stylesheet">
+
+    <link rel="stylesheet" href="style.css">
+
+    <style>
+        /* EDITOR LOGIN PAGE */
+
+        .editor-login-main {
+            flex: 1;
+            width: 100%;
+            background-color: #f4f1eb;
+            color: #263746;
+            padding: 55px 20px 70px;
+        }
+
+        .editor-login-container {
+            width: 100%;
+            max-width: 1000px;
+            margin: 0 auto;
+        }
+
+        .editor-login-heading {
+            text-align: center;
+            margin-bottom: 35px;
+        }
+
+        .editor-login-heading h1 {
+            font-family: "Cormorant Garamond", serif;
+            font-size: 42px;
+            font-weight: 600;
+            color: #183856;
+            margin-bottom: 10px;
+        }
+
+        .editor-login-heading p {
+            font-family: "Lora", serif;
+            font-size: 15px;
+            line-height: 1.7;
+            color: #596675;
+        }
+
+        .editor-login-section {
+            background: #ffffff;
+            border: 1px solid #ddd8cf;
+            border-radius: 8px;
+            padding: 32px 38px;
+            margin-bottom: 25px;
+            box-shadow: 0 3px 12px rgba(0, 0, 0, 0.04);
+        }
+
+        .editor-login-section h2 {
+            font-family: "Cormorant Garamond", serif;
+            font-size: 27px;
+            color: #183856;
+            margin: 0 0 15px;
+        }
+
+        .editor-login-section p {
+            font-family: "Lora", serif;
+            font-size: 14px;
+            line-height: 1.7;
+            color: #596675;
+        }
+
+        .editor-login-form {
+            margin-top: 22px;
+        }
+
+        .editor-login-form label {
+            display: block;
+            font-family: "Lora", serif;
+            font-size: 14px;
+            font-weight: 500;
+            color: #263746;
+            margin-bottom: 8px;
+        }
+
+        .editor-login-form input {
+            display: block;
+            width: 100%;
+            box-sizing: border-box;
+            padding: 13px 14px;
+            border: 1px solid #cfcac1;
+            border-radius: 5px;
+            background: #fff;
+            color: #263746;
+            font-family: "Lora", serif;
+            font-size: 15px;
+            margin-bottom: 18px;
+        }
+
+        .editor-login-form input:focus {
+            outline: 2px solid #8da3b7;
+            outline-offset: 1px;
+        }
+
+        .editor-login-button {
+            display: inline-block;
+            border: none;
+            border-radius: 5px;
+            padding: 10px 22px;
+            background: #183856;
+            color: #fff;
+            font-family: "Lora", serif;
+            font-size: 14px;
+            cursor: pointer;
+            transition: background 0.2s ease;
+        }
+
+        .editor-login-button:hover {
+            background: #284f70;
+        }
+
+        .editor-login-button:disabled {
+            opacity: 0.6;
+            cursor: not-allowed;
+        }
+
+        .editor-login-message {
+            display: none;
+            margin-top: 20px;
+            padding: 13px 15px;
+            border-radius: 5px;
+            font-family: "Lora", serif;
+            font-size: 14px;
+            line-height: 1.6;
+        }
+
+        .editor-login-message.visible {
+            display: block;
+        }
+
+        .editor-login-message.success {
+            background: #edf5ed;
+            border: 1px solid #c6ddc6;
+            color: #28552c;
+        }
+
+        .editor-login-message.error {
+            background: #f9eeee;
+            border: 1px solid #e5caca;
+            color: #8a3030;
+        }
+
+        .editor-login-message.info {
+            background: #eef3f7;
+            border: 1px solid #cbd8e2;
+            color: #28445b;
+        }
+
+        .editor-works-list {
+            margin-top: 25px;
+        }
+
+        .editor-work-item {
+            padding: 25px 0;
+            border-bottom: 1px solid #e4e0d8;
+        }
+
+        .editor-work-item:last-child {
+            border-bottom: none;
+        }
+
+        .editor-work-author {
+            font-family: "Lora", serif;
+            font-size: 14px;
+            font-weight: 600;
+            color: #596675;
+            margin-bottom: 7px;
+        }
+
+        .editor-work-title {
+            font-family: "Cormorant Garamond", serif;
+            font-size: 26px;
+            font-weight: 600;
+            color: #183856;
+            margin-bottom: 9px;
+            overflow-wrap: anywhere;
+        }
+
+        .editor-work-details {
+            font-family: "Lora", serif;
+            font-size: 13px;
+            line-height: 1.8;
+            color: #596675;
+            margin-bottom: 18px;
+        }
+
+        .editor-work-content {
+            font-family: "Lora", serif;
+            font-size: 15px;
+            line-height: 1.9;
+            color: #263746;
+            white-space: pre-wrap;
+            overflow-wrap: anywhere;
+            margin: 18px 0 22px;
+        }
+
+        .editor-work-actions {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 12px;
+        }
+
+        .editor-accept-button {
+            padding: 10px 23px;
+            border: 1px solid #28552c;
+            border-radius: 5px;
+            background: #28552c;
+            color: #fff;
+            font-family: "Lora", serif;
+            font-size: 14px;
+            cursor: pointer;
+        }
+
+        .editor-accept-button:hover {
+            background: #34713a;
+        }
+
+        .editor-reject-button {
+            padding: 10px 23px;
+            border: 1px solid #963d3d;
+            border-radius: 5px;
+            background: #fff;
+            color: #963d3d;
+            font-family: "Lora", serif;
+            font-size: 14px;
+            cursor: pointer;
+        }
+
+        .editor-reject-button:hover {
+            background: #f9eeee;
+        }
+
+        .editor-work-actions button:disabled {
+            opacity: 0.6;
+            cursor: not-allowed;
+        }
+
+        @media (max-width: 700px) {
+
+            .editor-login-main {
+                padding: 35px 15px 50px;
+            }
+
+            .editor-login-heading h1 {
+                font-size: 34px;
+            }
+
+            .editor-login-section {
+                padding: 24px 20px;
+            }
+
+            .editor-login-section h2 {
+                font-size: 24px;
+            }
+
+            .editor-work-title {
+                font-size: 23px;
+            }
+
+            .editor-work-actions {
+                flex-direction: column;
+            }
+
+            .editor-work-actions button {
+                width: 100%;
+            }
+
+            .editor-login-button {
+                width: 100%;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <!-- HEADER -->
+    <header class="navbar">
+
+        <div class="logo-container">
+
+            <svg class="quill-icon"
+                 viewBox="0 0 64 64"
+                 fill="none"
+                 xmlns="http://www.w3.org/2000/svg">
+
+                <path d="M56 6C42 8 24 22 14 44L8 58L11 59L17 46C22 46 31 44 39 36C48 27 54 15 56 6Z"
+                      fill="white"/>
+
+                <path d="M14 44C23 32 36 20 53 9"
+                      stroke="#183856"
+                      stroke-width="1.5"
+                      stroke-linecap="round"/>
+
+                <path d="M26 35L32 34M33 27L40 26"
+                      stroke="#183856"
+                      stroke-width="1.5"
+                      stroke-linecap="round"/>
+
+            </svg>
+
+            <span class="logo-text">W-LITTERA</span>
+
+        </div>
+
+        <div class="header-divider"></div>
+
+        <nav class="nav-links">
+            <a href="index.html">Home</a>
+            <a href="#">About</a>
+            <a href="#">Current Issue</a>
+            <a href="#">Archive</a>
+            <a href="#">Authors</a>
+            <a href="submit.html">Submit</a>
+            <a href="authors-login.html">Authors Login</a>
+        </nav>
+
+    </header>
+
+
+    <!-- MAIN CONTENT -->
+    <main class="editor-login-main">
+
+        <div class="editor-login-container">
+
+            <div class="editor-login-heading">
+                <h1>Editor Login</h1>
+                <p>
+                    Editorial panel – Review and manage submitted works.
+                </p>
+            </div>
+
+
+            <!-- EDITOR EMAIL LOGIN -->
+            <section id="editorLoginSection" class="editor-login-section">
+
+                <h2>Editor Access</h2>
+
+                <p>
+                    Enter your registered editor email address to access
+                    pending submissions.
+                </p>
+
+                <form id="editorLoginForm" class="editor-login-form">
+
+                    <label for="editorEmail">
+                        Email Address
+                    </label>
+
+                    <input
+                        type="email"
+                        id="editorEmail"
+                        name="email"
+                        placeholder="Enter your editor email address"
+                        required
+                        autocomplete="email"
+                    >
+
+                    <button
+                        type="submit"
+                        id="editorAccessButton"
+                        class="editor-login-button">
+                        Access Editor Panel
+                    </button>
+
+                </form>
+
+                <div
+                    id="editorLoginMessage"
+                    class="editor-login-message"
+                    role="status"
+                    aria-live="polite">
+                </div>
+
+            </section>
+
+
+            <!-- PENDING SUBMISSIONS -->
+            <section
+                id="pendingWorksSection"
+                class="editor-login-section"
+                hidden>
+
+                <h2>Pending Submissions</h2>
+
+                <p id="pendingWorksDescription">
+                    Review the submitted works and select your editorial decision.
+                </p>
+
+                <div
+                    id="decisionMessage"
+                    class="editor-login-message"
+                    role="status"
+                    aria-live="polite">
+                </div>
+
+                <div
+                    id="editorWorksList"
+                    class="editor-works-list">
+                </div>
+
+            </section>
+
+        </div>
+
+    </main>
+
+
+    <!-- FOOTER -->
+    <footer class="bottom-bar">
+
+        <div class="news-item">
+
+            <span class="news-label">News:</span>
+
+            Welcome to W-LITTERA. We invite authors from around
+            the world to share their poetry and prose.
+
+        </div>
+
+        <div class="footer-sep">|</div>
+
+        <div class="footer-italic">
+            Literature unites us.
+        </div>
+
+        <div class="footer-sep">|</div>
+
+        <div class="footer-italic">
+            Designed and developed with the support of ChatGPT (OpenAI).
+        </div>
+
+    </footer>
+
+
+    <!-- EDITOR LOGIN SCRIPT -->
+    <script>
+
+        const API_URL =
+            "https://w-littera-api.novaelitterature.workers.dev";
+
+
+        const editorLoginForm =
+            document.getElementById("editorLoginForm");
+
+        const editorEmailInput =
+            document.getElementById("editorEmail");
+
+        const editorAccessButton =
+            document.getElementById("editorAccessButton");
+
+        const editorLoginMessage =
+            document.getElementById("editorLoginMessage");
+
+        const pendingWorksSection =
+            document.getElementById("pendingWorksSection");
+
+        const editorWorksList =
+            document.getElementById("editorWorksList");
+
+        const decisionMessage =
+            document.getElementById("decisionMessage");
+
+
+        let editorEmail = "";
+
+
+        function showMessage(element, message, type) {
+
+            element.textContent = message;
+
+            element.className =
+                "editor-login-message visible " + type;
+
+        }
+
+
+        function clearMessage(element) {
+
+            element.textContent = "";
+            element.className = "editor-login-message";
+
+        }
+
+
+        function formatDate(dateValue) {
+
+            if (!dateValue) {
+                return "Date unavailable";
+            }
+
+            const date = new Date(
+                dateValue.includes("Z") || dateValue.includes("+")
+                    ? dateValue
+                    : dateValue.replace(" ", "T") + "Z"
+            );
+
+            if (Number.isNaN(date.getTime())) {
+                return dateValue;
+            }
+
+            return new Intl.DateTimeFormat("en", {
+                year: "numeric",
+                month: "long",
+                day: "numeric"
+            }).format(date);
+
+        }
+
+
+        function createWorkItem(work) {
+
+            const item = document.createElement("article");
+            item.className = "editor-work-item";
+
+            const author = document.createElement("div");
+            author.className = "editor-work-author";
+
+            author.textContent =
+                [work.first_name, work.last_name]
+                    .filter(Boolean)
+                    .join(" ") || "Author unavailable";
+
+
+            const title = document.createElement("h3");
+            title.className = "editor-work-title";
+            title.textContent = work.title || "Untitled work";
+
+
+            const details = document.createElement("div");
+            details.className = "editor-work-details";
+
+            details.textContent =
+                "Type: " + (work.work_type || "Not specified") +
+                " | Submitted: " + formatDate(work.submitted_at);
+
+
+            const content = document.createElement("div");
+            content.className = "editor-work-content";
+            content.textContent = work.content || "";
+
+
+            const actions = document.createElement("div");
+            actions.className = "editor-work-actions";
+
+
+            const acceptButton = document.createElement("button");
+            acceptButton.type = "button";
+            acceptButton.className = "editor-accept-button";
+            acceptButton.textContent = "Accept";
+
+
+            const rejectButton = document.createElement("button");
+            rejectButton.type = "button";
+            rejectButton.className = "editor-reject-button";
+            rejectButton.textContent = "Reject";
+
+
+            async function submitDecision(decision, button) {
+
+                clearMessage(decisionMessage);
+
+                acceptButton.disabled = true;
+                rejectButton.disabled = true;
+
+                button.textContent =
+                    decision === "accepted"
+                        ? "Accepting..."
+                        : "Rejecting...";
+
+                try {
+
+                    const response = await fetch(
+                        API_URL + "/editor-decision",
+                        {
+                            method: "POST",
+                            headers: {
+                                "Content-Type": "application/json"
+                            },
+                            body: JSON.stringify({
+                                email: editorEmail,
+                                submission_id: work.id,
+                                decision: decision
+                            })
+                        }
+                    );
+
+                    const data = await response.json();
+
+                    if (!response.ok ||
+                        !data.success ||
+                        !data.decision_saved) {
+
+                        throw new Error(
+                            data.error ||
+                            "The editorial decision could not be saved."
+                        );
+
+                    }
+
+
+                    item.remove();
+
+
+                    if (editorWorksList.children.length === 0) {
+
+                        showMessage(
+                            decisionMessage,
+                            "There are no more pending submissions.",
+                            "success"
+                        );
+
+                    } else {
+
+                        showMessage(
+                            decisionMessage,
+                            decision === "accepted"
+                                ? "The work has been accepted."
+                                : "The work has been rejected.",
+                            "success"
+                        );
+
+                    }
+
+
+                    if (data.email_sent === false) {
+
+                        showMessage(
+                            decisionMessage,
+                            "The editorial decision was saved, but the notification email could not be sent. Please check the email service.",
+                            "error"
+                        );
+
+                    }
+
+                } catch (error) {
+
+                    showMessage(
+                        decisionMessage,
+                        error.message ||
+                        "An error occurred while saving the decision.",
+                        "error"
+                    );
+
+                    acceptButton.disabled = false;
+                    rejectButton.disabled = false;
+
+                    acceptButton.textContent = "Accept";
+                    rejectButton.textContent = "Reject";
+
+                }
+
+            }
+
+
+            acceptButton.addEventListener("click", () => {
+                submitDecision("accepted", acceptButton);
+            });
+
+
+            rejectButton.addEventListener("click", () => {
+                submitDecision("rejected", rejectButton);
+            });
+
+
+            actions.appendChild(acceptButton);
+            actions.appendChild(rejectButton);
+
+            item.appendChild(author);
+            item.appendChild(title);
+            item.appendChild(details);
+            item.appendChild(content);
+            item.appendChild(actions);
+
+            return item;
+
+        }
+
+
+        async function loadPendingWorks(email) {
+
+            clearMessage(editorLoginMessage);
+            clearMessage(decisionMessage);
+
+            editorWorksList.replaceChildren();
+
+            editorAccessButton.disabled = true;
+            editorAccessButton.textContent = "Loading...";
+
+            try {
+
+                const response = await fetch(
+                    API_URL + "/editor-works-list",
+                    {
+                        method: "POST",
+                        headers: {
+                            "Content-Type": "application/json"
+                        },
+                        body: JSON.stringify({
+                            email: email
+                        })
+                    }
+                );
+
+                const data = await response.json();
+
+                if (!response.ok || !data.success) {
+
+                    throw new Error(
+                        data.error ||
+                        "Could not retrieve pending submissions."
+                    );
+
+                }
+
+
+                editorEmail = email;
+
+                editorLoginForm.hidden = true;
+
+                pendingWorksSection.hidden = false;
+
+
+                if (!data.works || data.works.length === 0) {
+
+                    showMessage(
+                        decisionMessage,
+                        "There are currently no pending submissions.",
+                        "info"
+                    );
+
+                    return;
+
+                }
+
+
+                data.works.forEach(work => {
+
+                    const item = createWorkItem(work);
+
+                    editorWorksList.appendChild(item);
+
+                });
+
+            } catch (error) {
+
+                showMessage(
+                    editorLoginMessage,
+                    error.message ||
+                    "An error occurred while accessing the editor panel.",
+                    "error"
+                );
+
+            } finally {
+
+                editorAccessButton.disabled = false;
+                editorAccessButton.textContent = "Access Editor Panel";
+
+            }
+
+        }
+
+
+        editorLoginForm.addEventListener("submit", async (event) => {
+
+            event.preventDefault();
+
+            const email = editorEmailInput.value.trim();
+
+            if (!email) {
+
+                showMessage(
+                    editorLoginMessage,
+                    "Please enter your editor email address.",
+                    "error"
+                );
+
+                return;
+
+            }
+
+            await loadPendingWorks(email);
+
+        });
+
+    </script>
+
+</body>
+</html>
