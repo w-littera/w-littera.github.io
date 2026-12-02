@@ -74,6 +74,33 @@
   <main class="container">
     <h1>W-LITTERA</h1>
     <div class="subtitle">Issue Generator</div>
+    
+    <section id="request-access">
+      <h2>Editor Access</h2>
+      <p>Enter your registered editorial email address to receive a secure access link.</p>
+
+      <form id="access-form">
+        <label for="editor-email-input">Email address</label>
+        <input
+          type="email"
+          id="editor-email-input"
+          required
+          autocomplete="email"
+          placeholder="Your editorial email address"
+          style="width:100%; padding:12px; margin:10px 0 18px; border:1px solid #ccc; border-radius:3px;"
+        >
+
+        <button
+          type="submit"
+          id="request-button"
+          style="padding:12px 22px; background:#594b3d; color:white; border:0; border-radius:3px; cursor:pointer;"
+        >
+          Send access link
+        </button>
+      </form>
+
+      <p id="request-message" role="status"></p>
+    </section>
 
     <div id="status">
       Verifying your access link. Please wait...
@@ -86,42 +113,93 @@
     </section>
   </main>
 
+  
   <script>
     const API_URL =
       "https://w-littera-api.novaelitterature.workers.dev";
 
     const statusBox = document.getElementById("status");
     const generatorBox = document.getElementById("generator");
+    const requestBox = document.getElementById("request-access");
+    const requestForm = document.getElementById("access-form");
+    const requestMessage = document.getElementById("request-message");
+    const requestButton = document.getElementById("request-button");
     const editorEmail = document.getElementById("editor-email");
+
+    async function requestGeneratorAccess(email) {
+      requestButton.disabled = true;
+      requestButton.textContent = "Sending...";
+      requestMessage.textContent = "Please wait...";
+
+      try {
+        const response = await fetch(`${API_URL}/generator-request`, {
+          method: "POST",
+          headers: {
+            "Content-Type": "application/json"
+          },
+          body: JSON.stringify({ email })
+        });
+
+        const result = await response.json();
+
+        if (!response.ok || !result.success) {
+          throw new Error(result.error || "Could not send access link.");
+        }
+
+        requestMessage.textContent =
+          "An access link has been sent to your registered email address.";
+
+        requestForm.reset();
+
+      } catch (error) {
+        requestMessage.textContent =
+          error.message || "An error occurred. Please try again.";
+      } finally {
+        requestButton.disabled = false;
+        requestButton.textContent = "Send access link";
+      }
+    }
+
+    requestForm.addEventListener("submit", async (event) => {
+      event.preventDefault();
+
+      const email = document
+        .getElementById("editor-email-input")
+        .value
+        .trim();
+
+      await requestGeneratorAccess(email);
+    });
 
     async function confirmGeneratorAccess() {
       const params = new URLSearchParams(window.location.search);
       const token = params.get("token");
 
-      // Remove the token from the browser address bar.
+      if (!token) {
+        statusBox.style.display = "none";
+        generatorBox.style.display = "none";
+        requestBox.style.display = "block";
+        return;
+      }
+
       window.history.replaceState(
         {},
         document.title,
         window.location.pathname
       );
 
-      if (!token) {
-        statusBox.textContent =
-          "No access token was found. Please use the link received by email.";
-        return;
-      }
+      requestBox.style.display = "none";
+      statusBox.style.display = "block";
+      statusBox.textContent = "Verifying your access link. Please wait...";
 
       try {
-        const response = await fetch(
-          `${API_URL}/generator-confirm`,
-          {
-            method: "POST",
-            headers: {
-              "Content-Type": "application/json"
-            },
-            body: JSON.stringify({ token })
-          }
-        );
+        const response = await fetch(`${API_URL}/generator-confirm`, {
+          method: "POST",
+          headers: {
+            "Content-Type": "application/json"
+          },
+          body: JSON.stringify({ token })
+        });
 
         const result = await response.json();
 
@@ -131,11 +209,9 @@
           );
         }
 
-        // Keep the access token available for subsequent generator operations.
         window.generatorAccessToken = token;
 
-        editorEmail.textContent =
-          "Editor: " + result.email;
+        editorEmail.textContent = "Editor: " + result.email;
 
         statusBox.style.display = "none";
         generatorBox.style.display = "block";
@@ -146,8 +222,10 @@
       }
     }
 
+    requestBox.style.display = "none";
     confirmGeneratorAccess();
   </script>
+
 
 </body>
 </html>
