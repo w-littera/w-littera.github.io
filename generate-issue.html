@@ -110,6 +110,28 @@
       <h2>Welcome to the Issue Generator</h2>
       <p>Access confirmed.</p>
       <p id="editor-email"></p>
+      
+      <hr style="margin:30px 0; border:0; border-top:1px solid #dedbd4;">
+
+      <h2>Accepted Works</h2>
+
+      <p>
+        Load all accepted works that have not yet been included
+        in a published issue.
+      </p>
+
+      <button
+        type="button"
+        id="load-works-button"
+        style="padding:12px 22px; background:#594b3d; color:white; border:0; border-radius:3px; cursor:pointer;"
+      >
+        Load Accepted Works
+      </button>
+
+      <p id="works-status" role="status"></p>
+
+      <div id="works-list"></div>
+
     </section>
   </main>
 
@@ -125,6 +147,10 @@
     const requestMessage = document.getElementById("request-message");
     const requestButton = document.getElementById("request-button");
     const editorEmail = document.getElementById("editor-email");
+    
+    const loadWorksButton = document.getElementById("load-works-button");
+    const worksStatus = document.getElementById("works-status");
+    const worksList = document.getElementById("works-list");
 
     async function requestGeneratorAccess(email) {
       requestButton.disabled = true;
@@ -221,6 +247,45 @@
           error.message || "An error occurred while verifying access.";
       }
     }
+    
+    async function loadAcceptedWorks() {
+      loadWorksButton.disabled = true;
+      loadWorksButton.textContent = "Loading...";
+      worksStatus.textContent = "Loading accepted works. Please wait...";
+      worksList.innerHTML = "";
+
+      try {
+        const response = await fetch(`${API_URL}/generator-works-list`, {
+          method: "POST",
+          headers: {
+            "Content-Type": "application/json"
+          },
+          body: JSON.stringify({
+            token: window.generatorAccessToken
+          })
+        });
+
+        const result = await response.json();
+
+        if (!response.ok || !result.success) {
+          throw new Error(result.error || "Could not load accepted works.");
+        }
+
+        worksStatus.textContent =
+          `Successfully loaded ${result.count} accepted works.`;
+
+        console.log("Accepted works:", result.works);
+
+      } catch (error) {
+        worksStatus.textContent =
+          error.message || "An error occurred while loading works.";
+      } finally {
+        loadWorksButton.disabled = false;
+        loadWorksButton.textContent = "Load Accepted Works";
+      }
+    }
+
+    loadWorksButton.addEventListener("click", loadAcceptedWorks);
 
     requestBox.style.display = "none";
     confirmGeneratorAccess();
