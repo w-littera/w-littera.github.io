@@ -131,10 +131,19 @@
       <p id="works-status" role="status"></p>
 
       <div id="works-list"></div>
-
+      <button
+      type="button"
+      id="generate-pdf-button"
+      style="display:none; margin-top:20px; padding:12px 22px; background:#594b3d; color:white; border:0; border-radius:3px; cursor:pointer;"
+      >
+  Generate PDF
+</button>
+      
     </section>
   </main>
 
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/pdfmake/0.2.10/pdfmake.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/pdfmake/0.2.10/vfs_fonts.js"></script>
   
   <script>
     const API_URL =
@@ -151,6 +160,7 @@
     const loadWorksButton = document.getElementById("load-works-button");
     const worksStatus = document.getElementById("works-status");
     const worksList = document.getElementById("works-list");
+    const generatePdfButton = document.getElementById("generate-pdf-button");
     let acceptedWorksData = [];
     async function requestGeneratorAccess(email) {
       requestButton.disabled = true;
@@ -379,6 +389,73 @@
       return author;
     });
 }
+
+
+    function prepareIssueData() {
+  const authors = new Map();
+
+  acceptedWorksData.forEach(work => {
+    if (!authors.has(work.author_id)) {
+      authors.set(work.author_id, {
+        author_id: work.author_id,
+        first_name: work.first_name,
+        last_name: work.last_name,
+        biography: work.biography,
+        photo_url: work.photo_url,
+        works: []
+      });
+    }
+
+    authors.get(work.author_id).works.push(work);
+  });
+
+  return Array.from(authors.values())
+    .sort((a, b) => {
+      const lastNameComparison = a.last_name.localeCompare(
+        b.last_name, "en", { sensitivity: "base" }
+      );
+
+      if (lastNameComparison !== 0) {
+        return lastNameComparison;
+      }
+
+      return a.first_name.localeCompare(
+        b.first_name, "en", { sensitivity: "base" }
+      );
+    })
+    .map(author => {
+      author.works.sort((a, b) =>
+        a.title.localeCompare(b.title, "en", { sensitivity: "base" })
+      );
+
+      return author;
+    });
+}
+    
+    async function loadImageAsDataUrl(imageUrl) {
+  try {
+    const response = await fetch(imageUrl);
+
+    if (!response.ok) {
+      return null;
+    }
+
+    const blob = await response.blob();
+
+    return await new Promise(resolve => {
+      const reader = new FileReader();
+
+      reader.onload = () => resolve(reader.result);
+      reader.onerror = () => resolve(null);
+
+      reader.readAsDataURL(blob);
+    });
+
+  } catch (error) {
+    console.error("Could not load author photo:", error);
+    return null;
+  }
+}
     
     async function loadAcceptedWorks() {
       loadWorksButton.disabled = true;
@@ -406,11 +483,14 @@
        worksStatus.textContent =
   `Successfully loaded ${result.count} accepted works.`;
    acceptedWorksData = result.works;
+  generatePdfButton.style.display =
+  acceptedWorksData.length > 0 ? "inline-block" : "none";
    const issueData = prepareIssueData();
    console.log("Prepared issue data:", issueData);
    renderAcceptedWorks(result.works);
 
       } catch (error) {
+         generatePdfButton.style.display = "none";
         worksStatus.textContent =
           error.message || "An error occurred while loading works.";
       } finally {
