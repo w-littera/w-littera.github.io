@@ -171,6 +171,8 @@
       document.getElementById("periodicity-select");
     const periodicityStatus =
       document.getElementById("periodicity-status");
+    const publicationDate =
+  document.getElementById("publication-date");
     const loadWorksButton = document.getElementById("load-works-button");
     const worksStatus = document.getElementById("works-status");
     const worksList = document.getElementById("works-list");
@@ -272,6 +274,58 @@
           error.message || "Could not load periodicity options.";
       }
     }
+
+    
+    async function updatePublicationDate() {
+      const periodicity = periodicitySelect.value;
+
+      publicationDate.textContent = "";
+
+      if (!periodicity) {
+        return;
+      }
+
+      publicationDate.textContent = "Calculating publication date...";
+
+      try {
+        const response = await fetch(
+          `${API_URL}/generator-publication-date`,
+          {
+            method: "POST",
+            headers: {
+              "Content-Type": "application/json"
+            },
+            body: JSON.stringify({
+              token: window.generatorAccessToken,
+              periodicity
+            })
+          }
+        );
+
+        const result = await response.json();
+
+        if (!response.ok || !result.success) {
+          throw new Error(
+            result.error || "Could not calculate publication date."
+          );
+        }
+
+        publicationDate.textContent =
+          `Publication: ${result.publication_month_name} ` +
+          `${result.publication_year} — Year ${result.editorial_year}`;
+
+      } catch (error) {
+        publicationDate.textContent =
+          error.message || "Could not calculate publication date.";
+      }
+    }
+
+    periodicitySelect.addEventListener(
+      "change",
+      updatePublicationDate
+    );
+
+
     
     async function confirmGeneratorAccess() {
       const params = new URLSearchParams(window.location.search);
