@@ -247,6 +247,78 @@
           error.message || "An error occurred while verifying access.";
       }
     }
+
+    
+    function renderAcceptedWorks(works) {
+      worksList.replaceChildren();
+
+      const authors = new Map();
+
+      works.forEach(work => {
+        if (!authors.has(work.author_id)) {
+          authors.set(work.author_id, {
+            author_id: work.author_id,
+            first_name: work.first_name,
+            last_name: work.last_name,
+            works: []
+          });
+        }
+
+        authors.get(work.author_id).works.push(work);
+      });
+
+      const sortedAuthors = Array.from(authors.values()).sort((a, b) => {
+        const lastNameComparison = a.last_name.localeCompare(
+          b.last_name,
+          "en",
+          { sensitivity: "base" }
+        );
+
+        if (lastNameComparison !== 0) {
+          return lastNameComparison;
+        }
+
+        return a.first_name.localeCompare(
+          b.first_name,
+          "en",
+          { sensitivity: "base" }
+        );
+      });
+
+      sortedAuthors.forEach(author => {
+        const authorSection = document.createElement("section");
+        authorSection.style.marginTop = "30px";
+        authorSection.style.padding = "20px";
+        authorSection.style.border = "1px solid #dedbd4";
+        authorSection.style.borderRadius = "4px";
+
+        const authorHeading = document.createElement("h3");
+        authorHeading.textContent =
+          author.first_name + " " + author.last_name;
+
+        authorSection.appendChild(authorHeading);
+
+        const worksHeading = document.createElement("p");
+        worksHeading.textContent =
+          author.works.length + " accepted works";
+
+        authorSection.appendChild(worksHeading);
+
+        const worksListElement = document.createElement("ul");
+
+        author.works.forEach(work => {
+          const item = document.createElement("li");
+          item.textContent =
+            work.title + " (" + work.work_type + ")";
+
+          worksListElement.appendChild(item);
+        });
+
+        authorSection.appendChild(worksListElement);
+        worksList.appendChild(authorSection);
+      });
+    }
+
     
     async function loadAcceptedWorks() {
       loadWorksButton.disabled = true;
@@ -271,10 +343,10 @@
           throw new Error(result.error || "Could not load accepted works.");
         }
 
-        worksStatus.textContent =
-          `Successfully loaded ${result.count} accepted works.`;
+       worksStatus.textContent =
+  `Successfully loaded ${result.count} accepted works.`;
 
-        console.log("Accepted works:", result.works);
+renderAcceptedWorks(result.works);
 
       } catch (error) {
         worksStatus.textContent =
