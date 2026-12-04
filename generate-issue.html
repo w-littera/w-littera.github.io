@@ -109,7 +109,15 @@
     <section id="generator">
       <h2>Welcome to the Issue Generator</h2>
       <p>Access confirmed.</p>
-      <p id="editor-email"></p>
+      <p id="editor-email"></p>       
+      <div style="margin:20px 0;">
+        <label for="periodicity-select">Issue Periodicity:</label>
+        <select id="periodicity-select" disabled
+          style="display:block; margin-top:8px; padding:8px; min-width:200px;">
+          <option value="">Loading...</option>
+        </select>
+        <p id="periodicity-status"></p>
+      </div>
       
       <hr style="margin:30px 0; border:0; border-top:1px solid #dedbd4;">
 
@@ -156,7 +164,10 @@
     const requestMessage = document.getElementById("request-message");
     const requestButton = document.getElementById("request-button");
     const editorEmail = document.getElementById("editor-email");
-    
+    const periodicitySelect =
+      document.getElementById("periodicity-select");
+    const periodicityStatus =
+      document.getElementById("periodicity-status");
     const loadWorksButton = document.getElementById("load-works-button");
     const worksStatus = document.getElementById("works-status");
     const worksList = document.getElementById("works-list");
@@ -207,6 +218,58 @@
       await requestGeneratorAccess(email);
     });
 
+    
+    async function loadPeriodicityOptions() {
+      periodicitySelect.disabled = true;
+      periodicityStatus.textContent = "Loading periodicity options...";
+
+      try {
+        const response = await fetch(
+          `${API_URL}/generator-periodicity-options`,
+          {
+            method: "POST",
+            headers: {
+              "Content-Type": "application/json"
+            },
+            body: JSON.stringify({
+              token: window.generatorAccessToken
+            })
+          }
+        );
+
+        const result = await response.json();
+
+        if (!response.ok || !result.success) {
+          throw new Error(
+            result.error || "Could not load periodicity options."
+          );
+        }
+
+        periodicitySelect.innerHTML = "";
+
+        const placeholder = document.createElement("option");
+        placeholder.value = "";
+        placeholder.textContent = "Select periodicity";
+        placeholder.disabled = true;
+        placeholder.selected = true;
+        periodicitySelect.appendChild(placeholder);
+
+        result.options.forEach(option => {
+          const item = document.createElement("option");
+          item.value = option.periodicity;
+          item.textContent = option.periodicity;
+          periodicitySelect.appendChild(item);
+        });
+
+        periodicitySelect.disabled = false;
+        periodicityStatus.textContent = "";
+
+      } catch (error) {
+        periodicityStatus.textContent =
+          error.message || "Could not load periodicity options.";
+      }
+    }
+    
     async function confirmGeneratorAccess() {
       const params = new URLSearchParams(window.location.search);
       const token = params.get("token");
@@ -252,6 +315,8 @@
         statusBox.style.display = "none";
         generatorBox.style.display = "block";
 
+        await loadPeriodicityOptions();
+        
       } catch (error) {
         statusBox.textContent =
           error.message || "An error occurred while verifying access.";
