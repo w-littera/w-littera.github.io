@@ -301,13 +301,12 @@
         authorSection.appendChild(authorHeading);
 
         const authorPhoto = document.createElement("img");
-      //  authorPhoto.src = author.photo_url || "images/author-placeholder.jpg";
-        authorPhoto.src = author.photo_url || "images/author-placeholder.webp";
+        authorPhoto.src = author.photo_url || "images/NoPhotoAv.jpg";
         authorPhoto.alt = "Portrait of " +
-          author.first_name + " " + author.last_name;
+        author.first_name + " " + author.last_name;
         authorPhoto.style.width = "180px";
-        authorPhoto.style.height = "180px";
-        authorPhoto.style.objectFit = "cover";
+        authorPhoto.style.height = "auto";
+        authorPhoto.style.objectFit = "contain";
         authorPhoto.style.display = "block";
         authorPhoto.style.margin = "15px auto";
 
