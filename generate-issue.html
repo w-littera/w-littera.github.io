@@ -542,6 +542,154 @@ periodicitySelect.addEventListener(
     return null;
   }
 }
+
+    
+async function buildIssuePdfDefinition(issueNumber) {
+  if (!publicationDateData) {
+    throw new Error("Publication date is not available.");
+  }
+
+  const authors = prepareIssueData();
+
+  if (authors.length === 0) {
+    throw new Error("There are no accepted works.");
+  }
+
+  const publicationMonth =
+    publicationDateData.publication_month_name;
+
+  const publicationYear =
+    publicationDateData.publication_year;
+
+  const editorialYear =
+    publicationDateData.editorial_year;
+
+  const issueTitle =
+    `W-LITTERA No. ${issueNumber} — Year ${editorialYear} — ` +
+    `${publicationMonth} ${publicationYear}`;
+
+  const content = [];
+
+  // FRONT COVER
+  content.push(
+    {
+      text: "W-LITTERA",
+      fontSize: 30,
+      bold: true,
+      alignment: "center",
+      margin: [0, 180, 0, 25]
+    },
+    {
+      text: `No. ${issueNumber}`,
+      fontSize: 22,
+      alignment: "center",
+      margin: [0, 10, 0, 20]
+    },
+    {
+      text: `Year ${editorialYear}`,
+      fontSize: 18,
+      alignment: "center",
+      margin: [0, 10, 0, 20]
+    },
+    {
+      text: `${publicationMonth} ${publicationYear}`,
+      fontSize: 18,
+      alignment: "center",
+      margin: [0, 10, 0, 0]
+    }
+  );
+
+  // AUTHOR BIOGRAPHIES AND WORKS
+  for (const author of authors) {
+    let photoData = null;
+
+    if (author.photo_url) {
+      photoData = await loadImageAsDataUrl(author.photo_url);
+    }
+
+    if (!photoData) {
+      photoData = await loadImageAsDataUrl(
+        "images/NoPhotoAv.jpg"
+      );
+    }
+
+    // AUTHOR BIOGRAPHY PAGE
+    content.push({
+      text:
+        `${author.last_name.toUpperCase()} ${author.first_name}`,
+      fontSize: 20,
+      bold: true,
+      alignment: "center",
+      pageBreak: "before",
+      margin: [0, 20, 0, 20]
+    });
+
+    if (photoData) {
+      content.push({
+        image: photoData,
+        width: 150,
+        alignment: "center",
+        margin: [0, 5, 0, 20]
+      });
+    }
+
+    content.push(
+      {
+        text: "Biography",
+        fontSize: 14,
+        bold: true,
+        margin: [0, 10, 0, 8]
+      },
+      {
+        text: author.biography || "",
+        fontSize: 11,
+        alignment: "justify",
+        margin: [0, 0, 0, 10]
+      }
+    );
+
+    // EACH WORK STARTS ON A NEW PAGE
+    for (const work of author.works) {
+      content.push(
+        {
+          text: work.title,
+          fontSize: 18,
+          bold: true,
+          alignment: "center",
+          pageBreak: "before",
+          margin: [0, 20, 0, 20]
+        },
+        {
+          text: `${author.first_name} ${author.last_name}`,
+          fontSize: 12,
+          alignment: "center",
+          margin: [0, 0, 0, 30]
+        },
+        {
+          text: work.content,
+          fontSize: 11,
+          alignment: "justify",
+          margin: [0, 0, 0, 10]
+        }
+      );
+    }
+  }
+
+  return {
+    pageSize: "A4",
+    pageOrientation: "portrait",
+    pageMargins: [56.7, 56.7, 56.7, 56.7],
+    info: {
+      title: issueTitle,
+      author: "W-LITTERA"
+    },
+    content,
+    defaultStyle: {
+      font: "Roboto"
+    }
+  };
+}
+
     
     async function loadAcceptedWorks() {
       loadWorksButton.disabled = true;
