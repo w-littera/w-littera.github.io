@@ -406,6 +406,8 @@
        worksStatus.textContent =
   `Successfully loaded ${result.count} accepted works.`;
    acceptedWorksData = result.works;
+   const issueData = prepareIssueData();
+   console.log("Prepared issue data:", issueData);
    renderAcceptedWorks(result.works);
 
       } catch (error) {
