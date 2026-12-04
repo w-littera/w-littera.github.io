@@ -732,8 +732,58 @@ async function buildIssuePdfDefinition(issueNumber) {
         loadWorksButton.textContent = "Load Accepted Works";
       }
     }
+async function generateIssuePdf() {
+  generatePdfButton.disabled = true;
+  generatePdfButton.textContent = "Generating PDF...";
+  worksStatus.textContent = "Preparing the issue PDF. Please wait...";
 
+  try {
+    const response = await fetch(
+      `${API_URL}/generator-next-issue-number`,
+      {
+        method: "POST",
+        headers: {
+          "Content-Type": "application/json"
+        },
+        body: JSON.stringify({
+          token: window.generatorAccessToken
+        })
+      }
+    );
+
+    const result = await response.json();
+
+    if (!response.ok || !result.success) {
+      throw new Error(
+        result.error || "Could not determine the issue number."
+      );
+    }
+
+    const issueNumber = result.next_issue_number;
+
+    const pdfDefinition =
+      await buildIssuePdfDefinition(issueNumber);
+
+    pdfMake.createPdf(pdfDefinition).download(
+      `w-littera_no_${issueNumber}.pdf`
+    );
+
+    worksStatus.textContent =
+      `PDF for W-LITTERA No. ${issueNumber} has been generated.`;
+
+  } catch (error) {
+    worksStatus.textContent =
+      error.message || "PDF generation failed.";
+
+  } finally {
+    generatePdfButton.disabled = false;
+    generatePdfButton.textContent = "Generate PDF";
+  }
+}
+    
+    
     loadWorksButton.addEventListener("click", loadAcceptedWorks);
+    generatePdfButton.addEventListener("click", generateIssuePdf);
 
     requestBox.style.display = "none";
     confirmGeneratorAccess();
