@@ -260,6 +260,8 @@
             author_id: work.author_id,
             first_name: work.first_name,
             last_name: work.last_name,
+            biography: work.biography,
+            photo_url: work.photo_url,
             works: []
           });
         }
@@ -298,10 +300,29 @@
 
         authorSection.appendChild(authorHeading);
 
+        const authorPhoto = document.createElement("img");
+      //  authorPhoto.src = author.photo_url || "images/author-placeholder.jpg";
+        authorPhoto.src = author.photo_url || "images/author-placeholder.webp";
+        authorPhoto.alt = "Portrait of " +
+          author.first_name + " " + author.last_name;
+        authorPhoto.style.width = "180px";
+        authorPhoto.style.height = "180px";
+        authorPhoto.style.objectFit = "cover";
+        authorPhoto.style.display = "block";
+        authorPhoto.style.margin = "15px auto";
+
+        authorSection.appendChild(authorPhoto);
+
+        const biography = document.createElement("p");
+        biography.textContent = author.biography || "";
+
+        authorSection.appendChild(biography);
+
         const worksHeading = document.createElement("p");
         worksHeading.textContent =
           author.works.length + " accepted works";
 
+        authorSection.appendChild(worksHeading);
         authorSection.appendChild(worksHeading);
 
         const worksListElement = document.createElement("ul");
