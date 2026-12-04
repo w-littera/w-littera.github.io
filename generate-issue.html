@@ -151,7 +151,7 @@
     const loadWorksButton = document.getElementById("load-works-button");
     const worksStatus = document.getElementById("works-status");
     const worksList = document.getElementById("works-list");
-
+    let acceptedWorksData = [];
     async function requestGeneratorAccess(email) {
       requestButton.disabled = true;
       requestButton.textContent = "Sending...";
@@ -339,6 +339,46 @@
       });
     }
 
+    function prepareIssueData() {
+  const authors = new Map();
+
+  acceptedWorksData.forEach(work => {
+    if (!authors.has(work.author_id)) {
+      authors.set(work.author_id, {
+        author_id: work.author_id,
+        first_name: work.first_name,
+        last_name: work.last_name,
+        biography: work.biography,
+        photo_url: work.photo_url,
+        works: []
+      });
+    }
+
+    authors.get(work.author_id).works.push(work);
+  });
+
+  return Array.from(authors.values())
+    .sort((a, b) => {
+      const lastNameComparison = a.last_name.localeCompare(
+        b.last_name, "en", { sensitivity: "base" }
+      );
+
+      if (lastNameComparison !== 0) {
+        return lastNameComparison;
+      }
+
+      return a.first_name.localeCompare(
+        b.first_name, "en", { sensitivity: "base" }
+      );
+    })
+    .map(author => {
+      author.works.sort((a, b) =>
+        a.title.localeCompare(b.title, "en", { sensitivity: "base" })
+      );
+
+      return author;
+    });
+}
     
     async function loadAcceptedWorks() {
       loadWorksButton.disabled = true;
@@ -365,8 +405,8 @@
 
        worksStatus.textContent =
   `Successfully loaded ${result.count} accepted works.`;
-
-renderAcceptedWorks(result.works);
+   acceptedWorksData = result.works;
+   renderAcceptedWorks(result.works);
 
       } catch (error) {
         worksStatus.textContent =
