@@ -178,6 +178,7 @@
     const worksList = document.getElementById("works-list");
     const generatePdfButton = document.getElementById("generate-pdf-button");
     let acceptedWorksData = [];
+    let publicationDateData = null;
     async function requestGeneratorAccess(email) {
       requestButton.disabled = true;
       requestButton.textContent = "Sending...";
@@ -304,26 +305,29 @@
 
         const result = await response.json();
 
-        if (!response.ok || !result.success) {
-          throw new Error(
-            result.error || "Could not calculate publication date."
-          );
-        }
-
-        publicationDate.textContent =
-          `Publication: ${result.publication_month_name} ` +
-          `${result.publication_year} — Year ${result.editorial_year}`;
-
-      } catch (error) {
-        publicationDate.textContent =
-          error.message || "Could not calculate publication date.";
-      }
+           if (!response.ok || !result.success) {
+      throw new Error(
+        result.error || "Could not calculate publication date."
+      );
     }
 
-    periodicitySelect.addEventListener(
-      "change",
-      updatePublicationDate
-    );
+    publicationDateData = result;
+
+    publicationDate.textContent =
+      `Publication: ${result.publication_month_name} ` +
+      `${result.publication_year} — Year ${result.editorial_year}`;
+
+  } catch (error) {
+    publicationDateData = null;
+    publicationDate.textContent =
+      error.message || "Could not calculate publication date.";
+  }
+}
+
+periodicitySelect.addEventListener(
+  "change",
+  updatePublicationDate
+);
 
 
     
