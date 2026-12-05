@@ -743,25 +743,14 @@ async function buildIssuePdfDefinition(issueNumber) {
 
   addCover(intermediateContent);
 
-  intermediateContent.push(
-    {
-      text: "CONTENTS",
-      fontSize: 20,
-      bold: true,
-      alignment: "center",
-      pageBreak: "before",
-      margin: [0, 10, 0, 25]
-    },
-    {
-      text: "CONTENTS — CONTINUED",
-      fontSize: 20,
-      bold: true,
-      alignment: "center",
-      pageBreak: "before",
-      margin: [0, 10, 0, 25]
-    }
-  );
-
+ intermediateContent.push({
+  text: "CONTENTS",
+  fontSize: 20,
+  bold: true,
+  alignment: "center",
+  pageBreak: "before",
+  margin: [0, 10, 0, 25]
+});
   addAuthorContent(intermediateContent, true);
 
   const intermediateDefinition = {
@@ -892,15 +881,7 @@ const firstContentsPage = contentsEntries;
  // CONTENTS — ALL ENTRIES
 addContentsEntries(contentsEntries);
 
-// SECOND RESERVED CONTENTS PAGE
-finalContent.push({
-  text: "CONTENTS — CONTINUED",
-  fontSize: 20,
-  bold: true,
-  alignment: "center",
-  pageBreak: "before",
-  margin: [0, 10, 0, 25]
-});
+
 
   // AUTHOR BIOGRAPHIES AND WORKS
   addAuthorContent(finalContent, false);
