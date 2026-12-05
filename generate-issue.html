@@ -752,12 +752,7 @@ async function buildIssuePdfDefinition(issueNumber) {
   margin: [0, 10, 0, 25]
 });
 
-  // RESERVE THE SECOND CONTENTS PAGE
-intermediateContent.push({
-  text: " ",
-  pageBreak: "before",
-  fontSize: 1
-});
+ 
   addAuthorContent(intermediateContent, true);
 
   const intermediateDefinition = {
@@ -812,6 +807,13 @@ intermediateContent.push({
 
   const contentsEntries = [];
 
+  const firstAuthorPhysicalPage =
+  pageReferences["WLREF_AUTHOR_0"];
+
+if (!firstAuthorPhysicalPage) {
+  throw new Error("Could not identify the first author's page.");
+}
+  
   authorAssets.forEach((item, authorIndex) => {
     const author = item.author;
 
@@ -826,7 +828,7 @@ intermediateContent.push({
 
     contentsEntries.push({
       label: `${author.last_name.toUpperCase()} ${author.first_name}`,
-      page: authorPhysicalPage - 3
+     page: authorPhysicalPage - firstAuthorPhysicalPage + 1
     });
 
     author.works.forEach((work, workIndex) => {
@@ -843,7 +845,7 @@ intermediateContent.push({
 
       contentsEntries.push({
         label: work.title,
-        page: workPhysicalPage - 3
+        page: workPhysicalPage - firstAuthorPhysicalPage + 1
       });
     });
   });
