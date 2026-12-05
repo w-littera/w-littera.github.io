@@ -820,7 +820,7 @@ if (!firstAuthorPhysicalPage) {
     const authorMarker = `WLREF_AUTHOR_${authorIndex}`;
     const authorPhysicalPage = pageReferences[authorMarker];
 
-    if (!authorPhysicalPage || authorPhysicalPage < 4) {
+   if (!authorPhysicalPage || authorPhysicalPage < firstAuthorPhysicalPage) {
       throw new Error(
         `Could not identify the page for ${author.first_name} ${author.last_name}.`
       );
@@ -837,7 +837,7 @@ if (!firstAuthorPhysicalPage) {
 
       const workPhysicalPage = pageReferences[workMarker];
 
-      if (!workPhysicalPage || workPhysicalPage < 4) {
+      if (!workPhysicalPage || workPhysicalPage < firstAuthorPhysicalPage) {
         throw new Error(
           `Could not identify the page for "${work.title}".`
         );
