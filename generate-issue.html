@@ -577,9 +577,7 @@ async function buildIssuePdfDefinition(issueNumber) {
     `W-LITTERA No. ${issueNumber} — Year ${editorialYear} — ` +
     `${publicationMonth} ${publicationYear}`;
 
-  const thankYouMessage =
-    "Our sincere thanks to all authors whose contributions " +
-    "have made this issue of W-LITTERA possible.";
+
 
   // LOAD AUTHOR PHOTOS
   const authorAssets = [];
@@ -906,30 +904,21 @@ addContentsEntries(contentsEntries);
     },
 
     content: finalContent,
+    
+footer: function(currentPage) {
+  const firstAuthorPhysicalPage = 3; // temporary value
 
-    footer: function(currentPage) {
-      if (currentPage === 3) {
-        return {
-          text: thankYouMessage,
-          fontSize: 9,
-          italics: true,
-          alignment: "center",
-          margin: [56.7, 0, 56.7, 15]
-        };
-      }
+  if (currentPage >= firstAuthorPhysicalPage) {
+    return {
+      text: String(currentPage - firstAuthorPhysicalPage + 1),
+      fontSize: 9,
+      alignment: "center",
+      margin: [0, 0, 0, 15]
+    };
+  }
 
-      if (currentPage >= 4) {
-        return {
-          text: String(currentPage - 3),
-          fontSize: 9,
-          alignment: "center",
-          margin: [0, 0, 0, 15]
-        };
-      }
-
-      return "";
-    },
-
+  return "";
+},
     defaultStyle: {
       font: "Roboto"
     }
