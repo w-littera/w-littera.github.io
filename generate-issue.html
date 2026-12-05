@@ -852,11 +852,9 @@ async function buildIssuePdfDefinition(issueNumber) {
     });
   });
 
-  // SPLIT CONTENTS BETWEEN TWO RESERVED PAGES
-  const splitIndex = Math.ceil(contentsEntries.length / 2);
 
-  const firstContentsPage =
-    contentsEntries.slice(0, splitIndex);
+ // KEEP ALL CONTENTS ENTRIES IN ONE CONTINUOUS FLOW
+const firstContentsPage = contentsEntries;
 
   const secondContentsPage =
     contentsEntries.slice(splitIndex);
@@ -895,19 +893,18 @@ async function buildIssuePdfDefinition(issueNumber) {
     });
   }
 
-  addContentsEntries(firstContentsPage);
+ // CONTENTS — ALL ENTRIES
+addContentsEntries(contentsEntries);
 
-  // SECOND RESERVED CONTENTS PAGE
-  finalContent.push({
-    text: "CONTENTS — CONTINUED",
-    fontSize: 20,
-    bold: true,
-    alignment: "center",
-    pageBreak: "before",
-    margin: [0, 10, 0, 25]
-  });
-
-  addContentsEntries(secondContentsPage);
+// SECOND RESERVED CONTENTS PAGE
+finalContent.push({
+  text: "CONTENTS — CONTINUED",
+  fontSize: 20,
+  bold: true,
+  alignment: "center",
+  pageBreak: "before",
+  margin: [0, 10, 0, 25]
+});
 
   // AUTHOR BIOGRAPHIES AND WORKS
   addAuthorContent(finalContent, false);
