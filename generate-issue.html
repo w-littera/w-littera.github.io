@@ -852,12 +852,8 @@ async function buildIssuePdfDefinition(issueNumber) {
     });
   });
 
-
- // KEEP ALL CONTENTS ENTRIES IN ONE CONTINUOUS FLOW
+// KEEP ALL CONTENTS ENTRIES IN ONE CONTINUOUS FLOW
 const firstContentsPage = contentsEntries;
-
-  const secondContentsPage =
-    contentsEntries.slice(splitIndex);
 
   const finalContent = [];
 
