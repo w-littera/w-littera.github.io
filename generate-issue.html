@@ -906,8 +906,6 @@ addContentsEntries(contentsEntries);
     content: finalContent,
     
 footer: function(currentPage) {
-  const firstAuthorPhysicalPage = 3; // temporary value
-
   if (currentPage >= firstAuthorPhysicalPage) {
     return {
       text: String(currentPage - firstAuthorPhysicalPage + 1),
