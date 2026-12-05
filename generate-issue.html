@@ -155,6 +155,11 @@
 
   <script src="https://cdnjs.cloudflare.com/ajax/libs/pdfmake/0.2.10/pdfmake.min.js"></script>
   <script src="https://cdnjs.cloudflare.com/ajax/libs/pdfmake/0.2.10/vfs_fonts.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js"></script>
+  <script>
+    pdfjsLib.GlobalWorkerOptions.workerSrc =
+    "https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.worker.min.js";
+  </script>
   
   <script>
     const API_URL =
@@ -543,10 +548,14 @@ periodicitySelect.addEventListener(
   }
 }
 
-    
+
 async function buildIssuePdfDefinition(issueNumber) {
   if (!publicationDateData) {
     throw new Error("Publication date is not available.");
+  }
+
+  if (typeof pdfjsLib === "undefined") {
+    throw new Error("PDF.js is not available.");
   }
 
   const authors = prepareIssueData();
@@ -568,38 +577,13 @@ async function buildIssuePdfDefinition(issueNumber) {
     `W-LITTERA No. ${issueNumber} — Year ${editorialYear} — ` +
     `${publicationMonth} ${publicationYear}`;
 
-  const content = [];
+  const thankYouMessage =
+    "Our sincere thanks to all authors whose contributions " +
+    "have made this issue of W-LITTERA possible.";
 
-  // FRONT COVER
-  content.push(
-    {
-      text: "W-LITTERA",
-      fontSize: 30,
-      bold: true,
-      alignment: "center",
-      margin: [0, 180, 0, 25]
-    },
-    {
-      text: `No. ${issueNumber}`,
-      fontSize: 22,
-      alignment: "center",
-      margin: [0, 10, 0, 20]
-    },
-    {
-      text: `Year ${editorialYear}`,
-      fontSize: 18,
-      alignment: "center",
-      margin: [0, 10, 0, 20]
-    },
-    {
-      text: `${publicationMonth} ${publicationYear}`,
-      fontSize: 18,
-      alignment: "center",
-      margin: [0, 10, 0, 0]
-    }
-  );
+  // LOAD AUTHOR PHOTOS
+  const authorAssets = [];
 
-  // AUTHOR BIOGRAPHIES AND WORKS
   for (const author of authors) {
     let photoData = null;
 
@@ -613,84 +597,362 @@ async function buildIssuePdfDefinition(issueNumber) {
       );
     }
 
-    // AUTHOR BIOGRAPHY PAGE
-    content.push({
-      text:
-        `${author.last_name.toUpperCase()} ${author.first_name}`,
-      fontSize: 20,
-      bold: true,
-      alignment: "center",
-      pageBreak: "before",
-      margin: [0, 20, 0, 20]
+    authorAssets.push({
+      author,
+      photoData
     });
+  }
 
-    if (photoData) {
-      content.push({
-        image: photoData,
-        width: 150,
-        alignment: "center",
-        margin: [0, 5, 0, 20]
-      });
-    }
-
+  // FRONT COVER
+  function addCover(content) {
     content.push(
       {
-        text: "Biography",
-        fontSize: 14,
+        text: "W-LITTERA",
+        fontSize: 30,
         bold: true,
-        margin: [0, 10, 0, 8]
+        alignment: "center",
+        margin: [0, 180, 0, 25]
       },
       {
-        text: author.biography || "",
-        fontSize: 11,
-        alignment: "justify",
-        margin: [0, 0, 0, 10]
+        text: `No. ${issueNumber}`,
+        fontSize: 22,
+        alignment: "center",
+        margin: [0, 10, 0, 20]
+      },
+      {
+        text: `Year ${editorialYear}`,
+        fontSize: 18,
+        alignment: "center",
+        margin: [0, 10, 0, 20]
+      },
+      {
+        text: `${publicationMonth} ${publicationYear}`,
+        fontSize: 18,
+        alignment: "center",
+        margin: [0, 10, 0, 0]
       }
     );
+  }
 
-    // EACH WORK STARTS ON A NEW PAGE
-    for (const work of author.works) {
+  // AUTHOR AND WORK CONTENT
+  function addAuthorContent(content, includeMarkers) {
+    authorAssets.forEach((item, authorIndex) => {
+      const author = item.author;
+
+      const authorHeading =
+        `${author.last_name.toUpperCase()} ${author.first_name}`;
+
+      const authorHeadingText = includeMarkers
+        ? [
+            {
+              text: `WLREF_AUTHOR_${authorIndex} `,
+              fontSize: 1,
+              color: "#FFFFFF"
+            },
+            {
+              text: authorHeading,
+              fontSize: 20,
+              bold: true
+            }
+          ]
+        : authorHeading;
+
+      // AUTHOR BIOGRAPHY PAGE
+      content.push({
+        text: authorHeadingText,
+        fontSize: 20,
+        bold: true,
+        alignment: "center",
+        pageBreak: "before",
+        margin: [0, 20, 0, 20]
+      });
+
+      if (item.photoData) {
+        content.push({
+          image: item.photoData,
+          width: 150,
+          alignment: "center",
+          margin: [0, 5, 0, 20]
+        });
+      }
+
       content.push(
         {
-          text: work.title,
-          fontSize: 18,
+          text: "Biography",
+          fontSize: 14,
           bold: true,
-          alignment: "center",
-          pageBreak: "before",
-          margin: [0, 20, 0, 20]
+          margin: [0, 10, 0, 8]
         },
         {
-          text: `${author.first_name} ${author.last_name}`,
-          fontSize: 12,
-          alignment: "center",
-          margin: [0, 0, 0, 30]
-        },
-        {
-          text: work.content,
+          text: author.biography || "",
           fontSize: 11,
           alignment: "justify",
           margin: [0, 0, 0, 10]
         }
       );
-    }
+
+      // EACH WORK STARTS ON A NEW PAGE
+      author.works.forEach((work, workIndex) => {
+        const workHeadingText = includeMarkers
+          ? [
+              {
+                text:
+                  `WLREF_WORK_${authorIndex}_${workIndex} `,
+                fontSize: 1,
+                color: "#FFFFFF"
+              },
+              {
+                text: work.title,
+                fontSize: 18,
+                bold: true
+              }
+            ]
+          : work.title;
+
+        content.push(
+          {
+            text: workHeadingText,
+            fontSize: 18,
+            bold: true,
+            alignment: "center",
+            pageBreak: "before",
+            margin: [0, 20, 0, 20]
+          },
+          {
+            text: `${author.first_name} ${author.last_name}`,
+            fontSize: 12,
+            alignment: "center",
+            margin: [0, 0, 0, 30]
+          },
+          {
+            text: work.content,
+            fontSize: 11,
+            alignment: "justify",
+            margin: [0, 0, 0, 10]
+          }
+        );
+      });
+    });
   }
+
+  // ==========================================
+  // STAGE 1: INTERMEDIATE PDF
+  // ==========================================
+
+  const intermediateContent = [];
+
+  addCover(intermediateContent);
+
+  intermediateContent.push(
+    {
+      text: "CONTENTS",
+      fontSize: 20,
+      bold: true,
+      alignment: "center",
+      pageBreak: "before",
+      margin: [0, 10, 0, 25]
+    },
+    {
+      text: "CONTENTS — CONTINUED",
+      fontSize: 20,
+      bold: true,
+      alignment: "center",
+      pageBreak: "before",
+      margin: [0, 10, 0, 25]
+    }
+  );
+
+  addAuthorContent(intermediateContent, true);
+
+  const intermediateDefinition = {
+    pageSize: "A4",
+    pageOrientation: "portrait",
+    pageMargins: [56.7, 56.7, 56.7, 56.7],
+    content: intermediateContent,
+    defaultStyle: {
+      font: "Roboto"
+    }
+  };
+
+  const intermediateBlob = await new Promise(resolve => {
+    pdfMake.createPdf(intermediateDefinition).getBlob(resolve);
+  });
+
+  // READ INTERMEDIATE PDF WITH PDF.JS
+  const intermediatePdf = await pdfjsLib.getDocument({
+    data: new Uint8Array(
+      await intermediateBlob.arrayBuffer()
+    )
+  }).promise;
+
+  const pageReferences = {};
+
+  for (
+    let pageNumber = 1;
+    pageNumber <= intermediatePdf.numPages;
+    pageNumber++
+  ) {
+    const page = await intermediatePdf.getPage(pageNumber);
+    const textContent = await page.getTextContent();
+
+    const pageText = textContent.items
+      .map(item => item.str)
+      .join(" ");
+
+    const markers = pageText.match(
+      /WLREF_(?:AUTHOR_\d+|WORK_\d+_\d+)/g
+    ) || [];
+
+    markers.forEach(marker => {
+      pageReferences[marker] = pageNumber;
+    });
+  }
+
+  await intermediatePdf.destroy();
+
+  // ==========================================
+  // BUILD CONTENTS WITH EDITORIAL PAGE NUMBERS
+  // ==========================================
+
+  const contentsEntries = [];
+
+  authorAssets.forEach((item, authorIndex) => {
+    const author = item.author;
+
+    const authorMarker = `WLREF_AUTHOR_${authorIndex}`;
+    const authorPhysicalPage = pageReferences[authorMarker];
+
+    if (!authorPhysicalPage || authorPhysicalPage < 4) {
+      throw new Error(
+        `Could not identify the page for ${author.first_name} ${author.last_name}.`
+      );
+    }
+
+    contentsEntries.push({
+      label: `${author.last_name.toUpperCase()} ${author.first_name}`,
+      page: authorPhysicalPage - 3
+    });
+
+    author.works.forEach((work, workIndex) => {
+      const workMarker =
+        `WLREF_WORK_${authorIndex}_${workIndex}`;
+
+      const workPhysicalPage = pageReferences[workMarker];
+
+      if (!workPhysicalPage || workPhysicalPage < 4) {
+        throw new Error(
+          `Could not identify the page for "${work.title}".`
+        );
+      }
+
+      contentsEntries.push({
+        label: work.title,
+        page: workPhysicalPage - 3
+      });
+    });
+  });
+
+  // SPLIT CONTENTS BETWEEN TWO RESERVED PAGES
+  const splitIndex = Math.ceil(contentsEntries.length / 2);
+
+  const firstContentsPage =
+    contentsEntries.slice(0, splitIndex);
+
+  const secondContentsPage =
+    contentsEntries.slice(splitIndex);
+
+  const finalContent = [];
+
+  addCover(finalContent);
+
+  // FIRST CONTENTS PAGE
+  finalContent.push({
+    text: "CONTENTS",
+    fontSize: 20,
+    bold: true,
+    alignment: "center",
+    pageBreak: "before",
+    margin: [0, 10, 0, 25]
+  });
+
+  function addContentsEntries(entries) {
+    entries.forEach(entry => {
+      finalContent.push({
+        columns: [
+          {
+            text: entry.label,
+            width: "*"
+          },
+          {
+            text: String(entry.page),
+            width: 30,
+            alignment: "right"
+          }
+        ],
+        fontSize: 10,
+        margin: [0, 4, 0, 4]
+      });
+    });
+  }
+
+  addContentsEntries(firstContentsPage);
+
+  // SECOND RESERVED CONTENTS PAGE
+  finalContent.push({
+    text: "CONTENTS — CONTINUED",
+    fontSize: 20,
+    bold: true,
+    alignment: "center",
+    pageBreak: "before",
+    margin: [0, 10, 0, 25]
+  });
+
+  addContentsEntries(secondContentsPage);
+
+  // AUTHOR BIOGRAPHIES AND WORKS
+  addAuthorContent(finalContent, false);
 
   return {
     pageSize: "A4",
     pageOrientation: "portrait",
     pageMargins: [56.7, 56.7, 56.7, 56.7],
+
     info: {
       title: issueTitle,
       author: "W-LITTERA"
     },
-    content,
+
+    content: finalContent,
+
+    footer: function(currentPage) {
+      if (currentPage === 3) {
+        return {
+          text: thankYouMessage,
+          fontSize: 9,
+          italics: true,
+          alignment: "center",
+          margin: [56.7, 0, 56.7, 15]
+        };
+      }
+
+      if (currentPage >= 4) {
+        return {
+          text: String(currentPage - 3),
+          fontSize: 9,
+          alignment: "center",
+          margin: [0, 0, 0, 15]
+        };
+      }
+
+      return "";
+    },
+
     defaultStyle: {
       font: "Roboto"
     }
   };
 }
-
-    
+  
     async function loadAcceptedWorks() {
       loadWorksButton.disabled = true;
       loadWorksButton.textContent = "Loading...";
