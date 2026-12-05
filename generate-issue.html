@@ -751,6 +751,13 @@ async function buildIssuePdfDefinition(issueNumber) {
   pageBreak: "before",
   margin: [0, 10, 0, 25]
 });
+
+  // RESERVE THE SECOND CONTENTS PAGE
+intermediateContent.push({
+  text: " ",
+  pageBreak: "before",
+  fontSize: 1
+});
   addAuthorContent(intermediateContent, true);
 
   const intermediateDefinition = {
