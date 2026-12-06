@@ -1,1 +1,249 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
+    <title>Authors | W-LITTERA</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+    <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;600&family=Cormorant+Garamond:ital,wght@0,400;0,600;1,400&family=Lora:ital,wght@0,400;0,500;1,400&display=swap" rel="stylesheet">
+
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="authors.css">
+</head>
+
+<body>
+
+    <!-- HEADER / NAVBAR -->
+
+    <header class="navbar">
+
+        <div class="logo-container">
+
+            <svg class="quill-icon" viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg">
+                <path d="M56 6C42 8 24 22 14 44L8 58L11 59L17 46C22 46 31 44 39 36C48 27 54 15 56 6Z" fill="white"/>
+                <path d="M14 44C23 32 36 20 53 9" stroke="#183856" stroke-width="1.5" stroke-linecap="round"/>
+                <path d="M26 35L32 34M33 27L40 26" stroke="#183856" stroke-width="1.5" stroke-linecap="round"/>
+            </svg>
+
+            <span class="logo-text">W-LITTERA</span>
+
+        </div>
+
+        <div class="header-divider"></div>
+
+        <nav class="nav-links">
+            <a href="index.html">Home</a>
+            <a href="#">About</a>
+            <a href="#">Current Issue</a>
+            <a href="#">Archive</a>
+            <a href="authors.html" class="active">Authors</a>
+            <a href="submit.html">Submit</a>
+            <a href="authors-login.html" class="authors-login">Authors Login</a>
+        </nav>
+
+    </header>
+
+
+    <!-- MAIN CONTENT -->
+
+    <main class="authors-main">
+
+        <div class="authors-container">
+
+            <section class="authors-heading">
+
+                <h1>Our Authors</h1>
+
+                <p>
+                    Meet the writers whose poetry and prose
+                    bring W-LITTERA to life.
+                </p>
+
+            </section>
+
+
+            <section class="authors-list-section">
+
+                <div id="authors-status" class="authors-status" role="status" aria-live="polite">
+                    Loading authors...
+                </div>
+
+                <div id="authors-list" class="authors-list"></div>
+
+            </section>
+
+        </div>
+
+    </main>
+
+
+    <!-- FOOTER -->
+
+    <footer class="bottom-bar">
+
+        <div class="news-item">
+            <span class="news-label">News:</span>
+            Welcome to W-LITTERA. We invite authors from around the world to share their poetry and prose.
+        </div>
+
+        <div class="footer-sep">|</div>
+
+        <div class="footer-italic">
+            Literature unites us.
+        </div>
+
+        <div class="footer-sep">|</div>
+
+        <div class="footer-italic">
+            Designed and developed with the support of ChatGPT (OpenAI).
+        </div>
+
+        <div class="footer-sep">|</div>
+
+        <div class="editor-login">
+            <a href="editor-login.html">Editor Login</a>
+        </div>
+
+    </footer>
+
+
+    <!-- LOAD PUBLIC AUTHORS -->
+
+    <script>
+
+        const API_URL =
+            "https://w-littera-api.novaelitterature.workers.dev";
+
+        const authorsList = document.getElementById("authors-list");
+        const authorsStatus = document.getElementById("authors-status");
+
+
+        function createAuthorProfile(author) {
+
+            const details = document.createElement("details");
+            details.className = "author-profile";
+
+            const summary = document.createElement("summary");
+            summary.className = "author-name";
+
+            const name = document.createElement("span");
+
+            name.textContent =
+                `${author.last_name} ${author.first_name}`;
+
+            const arrow = document.createElement("span");
+            arrow.className = "author-arrow";
+            arrow.setAttribute("aria-hidden", "true");
+            arrow.textContent = "⌄";
+
+            summary.appendChild(name);
+            summary.appendChild(arrow);
+
+            details.appendChild(summary);
+
+
+            const profileContent =
+                document.createElement("div");
+
+            profileContent.className = "author-details";
+
+
+            if (author.photo_url) {
+
+                const photo =
+                    document.createElement("img");
+
+                photo.className = "author-photo";
+                photo.src = author.photo_url;
+                photo.alt =
+                    `${author.first_name} ${author.last_name}`;
+
+                photo.loading = "lazy";
+
+                profileContent.appendChild(photo);
+            }
+
+
+            if (author.biography) {
+
+                const biography =
+                    document.createElement("p");
+
+                biography.className = "author-biography";
+                biography.textContent = author.biography;
+
+                profileContent.appendChild(biography);
+            }
+
+
+            details.appendChild(profileContent);
+
+            return details;
+        }
+
+
+        async function loadAuthors() {
+
+            try {
+
+                const response = await fetch(
+                    `${API_URL}/public-authors`
+                );
+
+                if (!response.ok) {
+                    throw new Error("Authors request failed.");
+                }
+
+                const data = await response.json();
+
+                if (!data.success || !Array.isArray(data.authors)) {
+                    throw new Error("Invalid authors response.");
+                }
+
+
+                authorsList.replaceChildren();
+
+
+                if (data.authors.length === 0) {
+
+                    authorsStatus.textContent =
+                        "No published authors are available yet.";
+
+                    return;
+                }
+
+
+                data.authors.forEach(author => {
+
+                    authorsList.appendChild(
+                        createAuthorProfile(author)
+                    );
+
+                });
+
+
+                authorsStatus.textContent = "";
+
+
+            } catch (error) {
+
+                console.error("Authors loading failed:", error);
+
+                authorsStatus.textContent =
+                    "The authors list could not be loaded. Please try again later.";
+
+            }
+
+        }
+
+
+        loadAuthors();
+
+    </script>
+
+</body>
+</html>
