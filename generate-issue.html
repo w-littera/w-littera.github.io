@@ -1114,8 +1114,48 @@ async function generateIssuePdf() {
       );
     }
 
-    worksStatus.textContent =
-      `PDF and cover for W-LITTERA No. ${issueNumber} have been uploaded successfully.`;
+    // SAVE THE ISSUE AND ITS WORKS IN D1
+
+worksStatus.textContent =
+  "Saving the issue and its works to the database...";
+
+const issueTitle =
+  `W-LITTERA No. ${issueNumber} — Year ${publicationDateData.editorial_year} — ` +
+  `${publicationDateData.publication_month_name} ${publicationDateData.publication_year}`;
+
+const saveResponse = await fetch(
+  `${API_URL}/generator-issue-save`,
+  {
+    method: "POST",
+    headers: {
+      "Content-Type": "application/json"
+    },
+    body: JSON.stringify({
+      token: window.generatorAccessToken,
+      issue_number: issueNumber,
+      publication_year: publicationDateData.publication_year,
+      issue_year: publicationDateData.editorial_year,
+      issue_month: publicationDateData.publication_month,
+      title: issueTitle,
+      pdf_url: uploadResult.pdf_url,
+      cover_url: uploadResult.cover_url,
+      submission_ids: acceptedWorksData.map(
+        work => work.submission_id
+      )
+    })
+  }
+);
+
+const saveResult = await saveResponse.json();
+
+if (!saveResponse.ok || !saveResult.success) {
+  throw new Error(
+    saveResult.error || "Could not save the issue to the database."
+  );
+}
+    
+  worksStatus.textContent =
+  `W-LITTERA No. ${issueNumber} has been generated, uploaded and saved successfully.`;
 
   } catch (error) {
     worksStatus.textContent =
