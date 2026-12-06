@@ -996,12 +996,126 @@ async function generateIssuePdf() {
     const pdfDefinition =
       await buildIssuePdfDefinition(issueNumber);
 
-    pdfMake.createPdf(pdfDefinition).download(
-      `w-littera_no_${issueNumber}.pdf`
+    worksStatus.textContent =
+      "Generating the PDF and preparing the cover...";
+
+    const pdfBlob = await new Promise((resolve, reject) => {
+      pdfMake.createPdf(pdfDefinition).getBlob(blob => {
+        if (blob) {
+          resolve(blob);
+        } else {
+          reject(new Error("Could not generate the PDF file."));
+        }
+      });
+    });
+
+    if (pdfBlob.size > 15 * 1024 * 1024) {
+      throw new Error("The PDF exceeds the 15 MB upload limit.");
+    }
+
+    // DOWNLOAD PDF LOCALLY
+
+    const pdfUrl = URL.createObjectURL(pdfBlob);
+    const downloadLink = document.createElement("a");
+
+    downloadLink.href = pdfUrl;
+    downloadLink.download = `w-littera_no_${issueNumber}.pdf`;
+    document.body.appendChild(downloadLink);
+    downloadLink.click();
+    downloadLink.remove();
+
+    // EXTRACT THE FIRST PDF PAGE AS JPEG COVER
+
+    const pdfData = new Uint8Array(
+      await pdfBlob.arrayBuffer()
     );
 
+    const pdfDocument = await pdfjsLib.getDocument({
+      data: pdfData
+    }).promise;
+
+    const firstPage = await pdfDocument.getPage(1);
+    const viewport = firstPage.getViewport({ scale: 2 });
+
+    const canvas = document.createElement("canvas");
+    canvas.width = viewport.width;
+    canvas.height = viewport.height;
+
+    const canvasContext = canvas.getContext("2d");
+
+    await firstPage.render({
+      canvasContext,
+      viewport
+    }).promise;
+
+    const coverBlob = await new Promise((resolve, reject) => {
+      canvas.toBlob(blob => {
+        if (blob) {
+          resolve(blob);
+        } else {
+          reject(new Error("Could not generate the JPEG cover."));
+        }
+      }, "image/jpeg", 0.9);
+    });
+
+    await pdfDocument.destroy();
+
+    if (coverBlob.size > 3 * 1024 * 1024) {
+      throw new Error("The cover exceeds the 3 MB upload limit.");
+    }
+
+    // CONVERT FILES TO BASE64
+
+    async function blobToBase64(blob) {
+      return await new Promise((resolve, reject) => {
+        const reader = new FileReader();
+
+        reader.onload = () => {
+          resolve(String(reader.result).split(",")[1]);
+        };
+
+        reader.onerror = () => {
+          reject(new Error("Could not read the generated file."));
+        };
+
+        reader.readAsDataURL(blob);
+      });
+    }
+
+    const pdfBase64 = await blobToBase64(pdfBlob);
+    const coverBase64 = await blobToBase64(coverBlob);
+
+    // UPLOAD PDF AND COVER TO GITHUB
+
     worksStatus.textContent =
-      `PDF for W-LITTERA No. ${issueNumber} has been generated.`;
+      "Uploading the issue PDF and cover. Please wait...";
+
+    const uploadResponse = await fetch(
+      `${API_URL}/generator-issue-upload`,
+      {
+        method: "POST",
+        headers: {
+          "Content-Type": "application/json"
+        },
+        body: JSON.stringify({
+          token: window.generatorAccessToken,
+          issue_number: issueNumber,
+          pdf: pdfBase64,
+          cover: coverBase64
+        })
+      }
+    );
+
+    const uploadResult = await uploadResponse.json();
+
+    if (!uploadResponse.ok || !uploadResult.success) {
+      throw new Error(
+        uploadResult.error || "Could not upload the issue files."
+      );
+    }
+
+    worksStatus.textContent =
+      `PDF and cover for W-LITTERA No. ${issueNumber} have been uploaded successfully.`;
 
   } catch (error) {
     worksStatus.textContent =
@@ -1012,7 +1126,6 @@ async function generateIssuePdf() {
     generatePdfButton.textContent = "Generate PDF";
   }
 }
-    
     
     loadWorksButton.addEventListener("click", loadAcceptedWorks);
     generatePdfButton.addEventListener("click", generateIssuePdf);
