@@ -122,83 +122,98 @@
         const authorsStatus = document.getElementById("authors-status");
 
 
-        function createAuthorProfile(author) {
+function createAuthorProfile(author) {
 
-            const details = document.createElement("details");
-            details.className = "author-profile";
+    const details = document.createElement("details");
+    details.className = "author-profile";
 
-            const summary = document.createElement("summary");
-            summary.className = "author-name";
+    const summary = document.createElement("summary");
+    summary.className = "author-name";
 
-            const name = document.createElement("span");
+    const name = document.createElement("span");
 
-            name.textContent =
-                `${author.last_name} ${author.first_name}`;
+    name.textContent =
+        `${author.last_name} ${author.first_name}`;
 
-            const arrow = document.createElement("span");
-            arrow.className = "author-arrow";
-            arrow.setAttribute("aria-hidden", "true");
-            arrow.textContent = "⌄";
+    const arrow = document.createElement("span");
+    arrow.className = "author-arrow";
+    arrow.setAttribute("aria-hidden", "true");
+    arrow.textContent = "⌄";
 
-            summary.appendChild(name);
-            summary.appendChild(arrow);
+    summary.appendChild(name);
+    summary.appendChild(arrow);
 
-            details.appendChild(summary);
-
-
-            const profileContent =
-                document.createElement("div");
-
-            profileContent.className = "author-details";
+    details.appendChild(summary);
 
 
-            if (author.photo_url) {
+    const profileContent =
+        document.createElement("div");
 
-                const photo =
-                    document.createElement("img");
-
-                photo.className = "author-photo";
-                photo.src = author.photo_url;
-                photo.alt =
-                    `${author.first_name} ${author.last_name}`;
-
-                photo.loading = "lazy";
-
-                profileContent.appendChild(photo);
-            }
-
-if (author.biography) {
-
-    const biography =
-        document.createElement("p");
-
-    biography.className = "author-biography";
-    biography.textContent = author.biography;
-
-    profileContent.appendChild(biography);
-}
-
-if (author.published_issues) {
-
-    const publishedIssues =
-        document.createElement("p");
-
-    publishedIssues.className = "author-published-issues";
-
-    const issueNumbers = JSON.parse(author.published_issues);
-
-    publishedIssues.textContent =
-        "Published in: " +
-        issueNumbers.map(number => `No. ${number}`).join(", ");
-
-    profileContent.appendChild(publishedIssues);
-}
+    profileContent.className = "author-details";
 
 
-            details.appendChild(profileContent);
+    if (author.photo_url) {
 
-            return details;
+        const photo =
+            document.createElement("img");
+
+        photo.className = "author-photo";
+        photo.src = author.photo_url;
+        photo.alt =
+            `${author.first_name} ${author.last_name}`;
+
+        photo.loading = "lazy";
+
+        profileContent.appendChild(photo);
+    }
+
+
+    const authorText =
+        document.createElement("div");
+
+    authorText.className = "author-text";
+
+
+    if (author.biography) {
+
+        const biography =
+            document.createElement("p");
+
+        biography.className = "author-biography";
+        biography.textContent = author.biography;
+
+        authorText.appendChild(biography);
+    }
+
+
+    if (author.published_issues) {
+
+        const issueNumbers =
+            JSON.parse(author.published_issues);
+
+        if (Array.isArray(issueNumbers) && issueNumbers.length > 0) {
+
+            const publishedIssues =
+                document.createElement("p");
+
+            publishedIssues.className =
+                "author-published-issues";
+
+            publishedIssues.textContent =
+                "Published in: " +
+                issueNumbers.map(number => `No. ${number}`).join(", ");
+
+            authorText.appendChild(publishedIssues);
         }
+    }
+
+
+    profileContent.appendChild(authorText);
+
+    details.appendChild(profileContent);
+
+    return details;
+}
 
 
         async function loadAuthors() {
