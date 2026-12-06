@@ -1,0 +1,201 @@
+/* =========================================
+   W-LITTERA - AUTHORS PAGE
+   Stiluri specifice paginii Authors
+   ========================================= */
+
+
+/* MAIN PAGE */
+
+.authors-main {
+    flex: 1;
+    width: 100%;
+    background-color: #f4f1eb;
+    color: #263746;
+    padding: 55px 20px 70px;
+}
+
+.authors-container {
+    width: 100%;
+    max-width: 950px;
+    margin: 0 auto;
+}
+
+
+/* PAGE HEADING */
+
+.authors-heading {
+    text-align: center;
+    margin-bottom: 42px;
+}
+
+.authors-heading h1 {
+    font-family: 'Cormorant Garamond', Georgia, serif;
+    font-size: clamp(2.2rem, 4vw, 3.2rem);
+    font-weight: 600;
+    color: #203f5b;
+    margin-bottom: 12px;
+    text-transform: uppercase;
+}
+
+.authors-heading p {
+    font-family: 'Lora', Georgia, serif;
+    font-size: 1.05rem;
+    line-height: 1.7;
+    color: #56616b;
+}
+
+
+/* AUTHORS LIST */
+
+.authors-list-section {
+    width: 100%;
+}
+
+.authors-list {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+}
+
+
+/* STATUS MESSAGE */
+
+.authors-status {
+    text-align: center;
+    font-family: 'Lora', Georgia, serif;
+    font-size: 0.95rem;
+    line-height: 1.6;
+    color: #626b73;
+    padding: 20px 10px;
+}
+
+.authors-status:empty {
+    display: none;
+}
+
+
+/* AUTHOR PROFILE CARD */
+
+.author-profile {
+    background-color: #ffffff;
+    border: 1px solid #ddd8cf;
+    border-radius: 8px;
+    box-shadow: 0 3px 12px rgba(25, 48, 68, 0.06);
+    overflow: hidden;
+}
+
+
+/* AUTHOR NAME */
+
+.author-name {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 15px;
+    padding: 20px 26px;
+    cursor: pointer;
+    list-style: none;
+    font-family: 'Cormorant Garamond', Georgia, serif;
+    font-size: 1.55rem;
+    font-weight: 600;
+    color: #24486b;
+    transition: background-color 0.2s ease;
+}
+
+.author-name::-webkit-details-marker {
+    display: none;
+}
+
+.author-name:hover {
+    background-color: #faf9f6;
+}
+
+
+/* EXPANSION ARROW */
+
+.author-arrow {
+    flex-shrink: 0;
+    font-family: Arial, sans-serif;
+    font-size: 1.4rem;
+    font-weight: 400;
+    color: #8a969f;
+    transition: transform 0.2s ease;
+}
+
+.author-profile[open] .author-arrow {
+    transform: rotate(180deg);
+}
+
+
+/* AUTHOR DETAILS */
+
+.author-details {
+    display: flex;
+    align-items: flex-start;
+    gap: 25px;
+    padding: 24px 26px 28px;
+    border-top: 1px solid #e4ded4;
+    background-color: #faf9f6;
+}
+
+
+/* AUTHOR PHOTO */
+
+.author-photo {
+    display: block;
+    width: 150px;
+    height: 180px;
+    flex-shrink: 0;
+    object-fit: cover;
+    object-position: center;
+    border: 1px solid #dedbd4;
+    border-radius: 4px;
+}
+
+
+/* AUTHOR BIOGRAPHY */
+
+.author-biography {
+    flex: 1;
+    font-family: 'Lora', Georgia, serif;
+    font-size: 0.96rem;
+    line-height: 1.8;
+    color: #46545f;
+    text-align: justify;
+}
+
+
+/* RESPONSIVE */
+
+@media (max-width: 700px) {
+
+    .authors-main {
+        padding: 35px 14px 45px;
+    }
+
+    .authors-heading {
+        margin-bottom: 30px;
+    }
+
+    .author-name {
+        padding: 17px 18px;
+        font-size: 1.35rem;
+    }
+
+    .author-details {
+        flex-direction: column;
+        align-items: center;
+        padding: 22px 18px;
+    }
+
+    .author-photo {
+        width: 140px;
+        height: 170px;
+    }
+
+    .author-biography {
+        width: 100%;
+        font-size: 0.92rem;
+    }
+
+}
