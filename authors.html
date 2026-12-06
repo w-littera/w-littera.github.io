@@ -219,11 +219,27 @@
 
                 data.authors.forEach(author => {
 
-                    authorsList.appendChild(
-                        createAuthorProfile(author)
-                    );
+    const profile = createAuthorProfile(author);
 
-                });
+    profile.addEventListener("toggle", () => {
+
+        if (profile.open) {
+
+            authorsList.querySelectorAll(".author-profile").forEach(otherProfile => {
+
+                if (otherProfile !== profile) {
+                    otherProfile.open = false;
+                }
+
+            });
+
+        }
+
+    });
+
+    authorsList.appendChild(profile);
+
+});
 
 
                 authorsStatus.textContent = "";
