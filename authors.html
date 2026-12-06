@@ -167,17 +167,32 @@
                 profileContent.appendChild(photo);
             }
 
+if (author.biography) {
 
-            if (author.biography) {
+    const biography =
+        document.createElement("p");
 
-                const biography =
-                    document.createElement("p");
+    biography.className = "author-biography";
+    biography.textContent = author.biography;
 
-                biography.className = "author-biography";
-                biography.textContent = author.biography;
+    profileContent.appendChild(biography);
+}
 
-                profileContent.appendChild(biography);
-            }
+if (author.published_issues) {
+
+    const publishedIssues =
+        document.createElement("p");
+
+    publishedIssues.className = "author-published-issues";
+
+    const issueNumbers = JSON.parse(author.published_issues);
+
+    publishedIssues.textContent =
+        "Published in: " +
+        issueNumbers.map(number => `No. ${number}`).join(", ");
+
+    profileContent.appendChild(publishedIssues);
+}
 
 
             details.appendChild(profileContent);
