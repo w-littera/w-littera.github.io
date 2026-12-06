@@ -165,6 +165,25 @@
 }
 
 
+/* AUTHOR TEXT */
+
+.author-text {
+    flex: 1;
+    min-width: 0;
+}
+
+
+/* PUBLISHED ISSUES */
+
+.author-published-issues {
+    margin-top: 12px;
+    font-family: 'Lora', Georgia, serif;
+    font-size: 0.9rem;
+    color: #183856;
+    font-weight: 600;
+}
+
+
 /* RESPONSIVE */
 
 @media (max-width: 700px) {
