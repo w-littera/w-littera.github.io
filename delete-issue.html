@@ -363,6 +363,8 @@
         withdrawButton.textContent = "Withdraw Latest Issue";
       }
     }
+    
+    withdrawButton.addEventListener("click", executeWithdrawal);
 
       requestBox.style.display = "none";
       statusBox.style.display = "block";
