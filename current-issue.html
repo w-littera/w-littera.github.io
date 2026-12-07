@@ -1,0 +1,249 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Current Issue | W-LITTERA</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+    <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;600&family=Cormorant+Garamond:ital,wght@0,400;0,600;1,400&family=Lora:ital,wght@0,400;0,500;1,400&display=swap" rel="stylesheet">
+
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="current-issue.css">
+</head>
+
+<body>
+
+    <!-- HEADER / NAVBAR -->
+
+    <header class="navbar">
+
+        <div class="logo-container">
+
+            <svg class="quill-icon" viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg">
+                <path d="M56 6C42 8 24 22 14 44L8 58L11 59L17 46C22 46 31 44 39 36C48 27 54 15 56 6Z" fill="white"/>
+                <path d="M14 44C23 32 36 20 53 9" stroke="#183856" stroke-width="1.5" stroke-linecap="round"/>
+                <path d="M26 35L32 34M33 27L40 26" stroke="#183856" stroke-width="1.5" stroke-linecap="round"/>
+            </svg>
+
+            <span class="logo-text">W-LITTERA</span>
+
+        </div>
+
+        <div class="header-divider"></div>
+
+        <nav class="nav-links">
+            <a href="index.html">Home</a>
+            <a href="#">About</a>
+            <a href="current-issue.html" class="active">Current Issue</a>
+            <a href="#">Archive</a>
+            <a href="authors.html">Authors</a>
+            <a href="submit.html">Submit</a>
+            <a href="authors-login.html" class="authors-login">Authors Login</a>
+        </nav>
+
+    </header>
+
+
+    <!-- MAIN CONTENT -->
+
+    <main class="current-issue-main">
+
+        <div class="current-issue-container">
+
+            <section class="current-issue-heading">
+
+                <h1>Current Issue</h1>
+
+                <p>
+                    Explore the latest edition of W-LITTERA.
+                </p>
+
+            </section>
+
+
+            <section class="current-issue-content">
+
+                <div
+                    id="issue-status"
+                    class="issue-status"
+                    role="status"
+                    aria-live="polite"
+                >
+                    Loading current issue...
+                </div>
+
+                <div id="issue-display" class="issue-display" hidden>
+
+                    <div class="issue-cover-container">
+
+                        <img
+                            id="issue-cover"
+                            class="issue-cover"
+                            alt="W-LITTERA current issue cover"
+                        >
+
+                    </div>
+
+                    <div class="issue-information">
+
+                        <h2 id="issue-title"></h2>
+
+                        <p
+                            id="issue-period"
+                            class="issue-period"
+                        ></p>
+
+                        <p class="issue-description">
+                            An International Literary Review
+                        </p>
+
+                        <a
+                            id="issue-pdf-link"
+                            class="issue-pdf-link"
+                            target="_blank"
+                            rel="noopener noreferrer"
+                        >
+                            Read the Full Issue (PDF)
+                        </a>
+
+                    </div>
+
+                </div>
+
+            </section>
+
+        </div>
+
+    </main>
+
+
+    <!-- FOOTER -->
+
+    <footer class="bottom-bar">
+
+        <div class="news-item">
+            <span class="news-label">News:</span>
+            Welcome to W-LITTERA. We invite authors from around the world to share their poetry and prose.
+        </div>
+
+        <div class="footer-sep">|</div>
+
+        <div class="footer-italic">
+            Literature unites us.
+        </div>
+
+        <div class="footer-sep">|</div>
+
+        <div class="footer-italic">
+            Designed and developed with the support of ChatGPT (OpenAI).
+        </div>
+
+        <div class="footer-sep">|</div>
+
+        <div class="editor-login">
+            <a href="editor-login.html">Editor Login</a>
+        </div>
+
+    </footer>
+
+
+    <!-- LOAD CURRENT ISSUE -->
+
+    <script>
+
+        const API_URL =
+            "https://w-littera-api.novaelitterature.workers.dev";
+
+        const issueStatus =
+            document.getElementById("issue-status");
+
+        const issueDisplay =
+            document.getElementById("issue-display");
+
+
+        async function loadCurrentIssue() {
+
+            try {
+
+                const response = await fetch(
+                    `${API_URL}/public-current-issue`,
+                    { cache: "no-store" }
+                );
+
+                if (!response.ok) {
+                    throw new Error("Current issue request failed.");
+                }
+
+                const data = await response.json();
+
+                if (!data.success) {
+                    throw new Error("Invalid current issue response.");
+                }
+
+                if (!data.issue) {
+
+                    issueStatus.textContent =
+                        "No published issue is available yet.";
+
+                    return;
+                }
+
+                const issue = data.issue;
+
+                const monthName = new Intl.DateTimeFormat(
+                    "en",
+                    { month: "long", timeZone: "UTC" }
+                ).format(
+                    new Date(Date.UTC(
+                        issue.publication_year,
+                        issue.issue_month - 1,
+                        1
+                    ))
+                );
+
+                document.getElementById("issue-title").textContent =
+                    `W-LITTERA No. ${issue.issue_number}`;
+
+                document.getElementById("issue-period").textContent =
+                    `Year ${issue.issue_year} — ${monthName} ${issue.publication_year}`;
+
+                const cover = document.getElementById("issue-cover");
+
+                cover.src = issue.cover_url;
+
+                cover.onerror = () => {
+                    cover.alt = "Issue cover unavailable";
+                    cover.hidden = true;
+                };
+
+                const pdfLink =
+                    document.getElementById("issue-pdf-link");
+
+                pdfLink.href = issue.pdf_url;
+
+                issueStatus.textContent = "";
+                issueDisplay.hidden = false;
+
+            } catch (error) {
+
+                console.error("Current issue loading failed:", error);
+
+                issueStatus.textContent =
+                    "The current issue could not be loaded. Please try again later.";
+
+            }
+
+        }
+
+
+        loadCurrentIssue();
+
+    </script>
+
+</body>
+</html>
