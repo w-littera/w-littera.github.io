@@ -250,6 +250,51 @@
       await requestDeletionAccess(email);
     });
 
+    async function loadLatestIssue() {
+      issuePreview.textContent =
+        "Loading the latest published issue. Please wait...";
+
+      confirmationSection.style.display = "none";
+
+      try {
+        const response = await fetch(`${API_URL}/deletion-preview`, {
+          method: "POST",
+          headers: {
+            "Content-Type": "application/json"
+          },
+          body: JSON.stringify({
+            token: window.deletionAccessToken
+          })
+        });
+
+        const result = await response.json();
+
+        if (!response.ok || !result.success) {
+          throw new Error(
+            result.error || "Could not retrieve the latest issue."
+          );
+        }
+
+        latestIssueData = result.issue;
+
+        const publicationDate = latestIssueData.published_at
+          ? new Date(latestIssueData.published_at).toLocaleDateString("en-GB")
+          : "Not available";
+
+        issuePreview.textContent =
+          `Issue Number: ${latestIssueData.issue_number}\n` +
+          `Title: ${latestIssueData.title}\n` +
+          `Publication Date: ${publicationDate}`;
+
+        issuePreview.style.whiteSpace = "pre-line";
+        confirmationSection.style.display = "block";
+
+      } catch (error) {
+        issuePreview.textContent =
+          error.message || "Could not retrieve the latest issue.";
+      }
+    }
+
     
   </script>
 
