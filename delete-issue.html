@@ -315,6 +315,54 @@
       withdrawalConfirmation.addEventListener("change", () => {
       withdrawButton.disabled = !withdrawalConfirmation.checked;
     });
+    
+    async function executeWithdrawal() {
+      if (
+        !latestIssueData ||
+        !withdrawalConfirmation.checked
+      ) {
+        return;
+      }
+
+      withdrawButton.disabled = true;
+      withdrawButton.textContent = "Withdrawing...";
+      resultMessage.textContent =
+        "Please wait. The issue withdrawal is being processed.";
+
+      try {
+        const response = await fetch(`${API_URL}/deletion-execute`, {
+          method: "POST",
+          headers: {
+            "Content-Type": "application/json"
+          },
+          body: JSON.stringify({
+            token: window.deletionAccessToken,
+            issue_number: latestIssueData.issue_number
+          })
+        });
+
+        const result = await response.json();
+
+        if (!response.ok || !result.success) {
+          throw new Error(
+            result.error || "Issue withdrawal failed."
+          );
+        }
+
+        resultMessage.textContent = result.message;
+
+        confirmationSection.style.display = "none";
+        issuePreview.textContent =
+          `W-LITTERA No. ${result.issue_number}`;
+
+      } catch (error) {
+        resultMessage.textContent =
+          error.message || "An error occurred during withdrawal.";
+
+        withdrawButton.disabled = false;
+        withdrawButton.textContent = "Withdraw Latest Issue";
+      }
+    }
 
       requestBox.style.display = "none";
       statusBox.style.display = "block";
