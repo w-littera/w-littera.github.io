@@ -294,6 +294,60 @@
           error.message || "Could not retrieve the latest issue.";
       }
     }
+  
+    async function confirmDeletionAccess() {
+      const params = new URLSearchParams(window.location.search);
+      const token = params.get("token");
+
+      if (!token) {
+        statusBox.style.display = "none";
+        withdrawalBox.style.display = "none";
+        requestBox.style.display = "block";
+        return;
+      }
+
+      window.history.replaceState(
+        {},
+        document.title,
+        window.location.pathname
+      );
+
+      requestBox.style.display = "none";
+      statusBox.style.display = "block";
+      statusBox.textContent =
+        "Verifying your access link. Please wait...";
+
+      try {
+        const response = await fetch(`${API_URL}/deletion-confirm`, {
+          method: "POST",
+          headers: {
+            "Content-Type": "application/json"
+          },
+          body: JSON.stringify({ token })
+        });
+
+        const result = await response.json();
+
+        if (!response.ok || !result.success) {
+          throw new Error(
+            result.error || "Access could not be confirmed."
+          );
+        }
+
+        window.deletionAccessToken = token;
+
+        editorEmail.textContent = "Editor: " + result.email;
+
+        statusBox.style.display = "none";
+        withdrawalBox.style.display = "block";
+
+        await loadLatestIssue();
+
+      } catch (error) {
+        statusBox.textContent =
+          error.message || "An error occurred while verifying access.";
+      }
+    }
 
     
   </script>
