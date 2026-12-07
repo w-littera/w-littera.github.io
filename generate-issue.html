@@ -884,55 +884,21 @@ addContentsEntries(contentsEntries);
     pageOrientation: "portrait",
     pageMargins: [56.7, 56.7, 56.7, 56.7],
 
+background: function(currentPage, pageSize) {
+  if (currentPage !== 1) {
+    return null;
+  }
 
-    background: function(currentPage, pageSize) {
-
-      if (currentPage !== 1) {
-        return null;
-      }
-
-      const colors = [
-        "#142E49",
-        "#193650",
-        "#1E3D56",
-        "#25475F",
-        "#2D5068",
-        "#365B72",
-        "#40677D",
-        "#4B7387",
-        "#567F91",
-        "#628B9A",
-        "#6E97A3",
-        "#7BA3AD"
-      ];
-
-      const bandHeight = pageSize.height / colors.length;
-
-      const shapes = colors.map((color, index) => ({
-        type: "rect",
-        x: 0,
-        y: index * bandHeight,
-        w: pageSize.width,
-        h: bandHeight + 1,
-        color: color
-      }));
-
-      return {
-        canvas: [
-          ...shapes,
-
-          {
-            type: "rect",
-            x: 28,
-            y: 28,
-            w: pageSize.width - 56,
-            h: pageSize.height - 56,
-            lineColor: "#C6A66B",
-            lineWidth: 1
-          }
-        ]
-      };
-    },
+  return {
+    image: coverData,
+    width: pageSize.width,
+    height: pageSize.height,
+    absolutePosition: {
+      x: 0,
+      y: 0
+    }
+  };
+},
 
     
     info: {
