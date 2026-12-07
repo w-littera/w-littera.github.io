@@ -1,0 +1,193 @@
+
+/* =========================================
+   W-LITTERA - CURRENT ISSUE PAGE
+   ========================================= */
+
+
+/* MAIN PAGE */
+
+.current-issue-main {
+    flex: 1;
+    width: 100%;
+    background-color: #f4f1eb;
+    color: #263746;
+    padding: 55px 20px 70px;
+}
+
+
+.current-issue-container {
+    width: 100%;
+    max-width: 950px;
+    margin: 0 auto;
+}
+
+
+/* PAGE HEADING */
+
+.current-issue-heading {
+    text-align: center;
+    margin-bottom: 42px;
+}
+
+
+/* ISSUE CONTENT */
+
+.current-issue-content {
+    width: 100%;
+}
+
+
+.issue-status {
+    text-align: center;
+    font-family: 'Lora', Georgia, serif;
+    font-size: 1rem;
+    color: #46545f;
+    padding: 30px 15px;
+}
+
+
+/* ISSUE DISPLAY */
+
+.issue-display {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 55px;
+    max-width: 780px;
+    margin: 0 auto;
+    padding: 35px;
+    background-color: #faf9f6;
+    border: 1px solid #e4ded4;
+    border-radius: 5px;
+    box-shadow: 0 4px 14px rgba(24, 56, 86, 0.06);
+}
+
+
+/* IMPORTANT: KEEP HIDDEN CONTENT HIDDEN */
+
+.issue-display[hidden] {
+    display: none !important;
+}
+
+
+/* ISSUE COVER */
+
+.issue-cover-container {
+    flex: 0 0 260px;
+    text-align: center;
+}
+
+
+.issue-cover {
+    display: block;
+    width: 100%;
+    max-width: 260px;
+    height: auto;
+    margin: 0 auto;
+    border: 1px solid #dedbd4;
+    box-shadow: 0 5px 15px rgba(0, 0, 0, 0.13);
+}
+
+
+/* ISSUE INFORMATION */
+
+.issue-information {
+    flex: 1;
+    min-width: 0;
+    text-align: center;
+}
+
+
+.issue-information h2 {
+    margin: 0 0 18px;
+    font-family: 'Cinzel', Georgia, serif;
+    font-size: 1.65rem;
+    font-weight: 600;
+    color: #183856;
+}
+
+
+.issue-period {
+    margin: 0 0 16px;
+    font-family: 'Cormorant Garamond', Georgia, serif;
+    font-size: 1.35rem;
+    color: #46545f;
+}
+
+
+.issue-description {
+    margin: 0 0 32px;
+    font-family: 'Lora', Georgia, serif;
+    font-size: 0.95rem;
+    line-height: 1.7;
+    color: #687681;
+    font-style: italic;
+}
+
+
+/* PDF LINK */
+
+.issue-pdf-link {
+    display: inline-block;
+    padding: 13px 24px;
+    background-color: #183856;
+    color: #ffffff;
+    font-family: 'Cinzel', Georgia, serif;
+    font-size: 0.85rem;
+    font-weight: 600;
+    text-align: center;
+    text-decoration: none;
+    border: 1px solid #183856;
+    border-radius: 3px;
+    transition: background-color 0.25s ease,
+                color 0.25s ease;
+}
+
+
+.issue-pdf-link:hover {
+    background-color: transparent;
+    color: #183856;
+}
+
+
+/* RESPONSIVE DESIGN */
+
+@media (max-width: 650px) {
+
+    .current-issue-main {
+        padding: 40px 16px 55px;
+    }
+
+    .current-issue-heading {
+        margin-bottom: 30px;
+    }
+
+    .issue-display {
+        flex-direction: column;
+        gap: 30px;
+        padding: 25px 18px;
+    }
+
+    .issue-cover-container {
+        flex-basis: auto;
+        width: 100%;
+    }
+
+    .issue-cover {
+        max-width: 230px;
+    }
+
+    .issue-information h2 {
+        font-size: 1.4rem;
+    }
+
+    .issue-period {
+        font-size: 1.2rem;
+    }
+
+    .issue-pdf-link {
+        max-width: 100%;
+        padding: 12px 18px;
+    }
+
+}
