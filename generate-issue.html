@@ -577,7 +577,13 @@ async function buildIssuePdfDefinition(issueNumber) {
     `W-LITTERA No. ${issueNumber} — Year ${editorialYear} — ` +
     `${publicationMonth} ${publicationYear}`;
 
+  const coverData = await loadImageAsDataUrl(
+    "images/w-littera-cover-background.png"
+  );
 
+  if (!coverData) {
+    throw new Error("Could not load the cover background image.");
+  }
 
   // LOAD AUTHOR PHOTOS
   const authorAssets = [];
@@ -604,41 +610,13 @@ async function buildIssuePdfDefinition(issueNumber) {
   // FRONT COVER
 
   // FRONT COVER
+  // FRONT COVER
   function addCover(content) {
-    content.push(
-      {
-        text: "W-LITTERA",
-        fontSize: 34,
-        bold: true,
-        color: "#F0D9A5",
-        alignment: "center",
-        characterSpacing: 2,
-        margin: [0, 180, 0, 35]
-      },
-      {
-        text: `No. ${issueNumber}`,
-        fontSize: 23,
-        color: "#FFFFFF",
-        alignment: "center",
-        margin: [0, 10, 0, 22]
-      },
-      {
-        text: `Year ${editorialYear}`,
-        fontSize: 18,
-        color: "#F0E8D8",
-        alignment: "center",
-        margin: [0, 10, 0, 22]
-      },
-      {
-        text: `${publicationMonth} ${publicationYear}`,
-        fontSize: 18,
-        color: "#F0E8D8",
-        alignment: "center",
-        margin: [0, 10, 0, 0]
-      }
-    );
+    content.push({
+      text: "",
+      fontSize: 1
+    });
   }
-
 
   // AUTHOR AND WORK CONTENT
   function addAuthorContent(content, includeMarkers) {
