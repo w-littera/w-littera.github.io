@@ -1,3 +1,4 @@
+
 /* =========================================
    W-LITTERA - ARCHIVE PAGE
    ========================================= */
@@ -15,7 +16,7 @@
 
 .archive-container {
     width: 100%;
-    max-width: 1050px;
+    max-width: 1150px;
     margin: 0 auto;
 }
 
@@ -43,24 +44,24 @@
 }
 
 
-/* TWO-COLUMN ARCHIVE GRID */
+/* ARCHIVE GRID */
 
 .archive-list {
     display: grid;
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-    gap: 30px;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 24px;
     width: 100%;
 }
 
 
-/* VERTICAL ARCHIVE CARD */
+/* ARCHIVE CARD */
 
 .archive-card {
     display: flex;
     flex-direction: column;
     align-items: center;
-    text-align: center;
-    padding: 25px 22px 28px;
+    justify-content: flex-start;
+    padding: 18px 15px 20px;
     background-color: #faf9f6;
     border: 1px solid #e4ded4;
     border-radius: 5px;
@@ -72,7 +73,7 @@
 
 .archive-cover-container {
     width: 100%;
-    margin-bottom: 22px;
+    margin-bottom: 16px;
 }
 
 .archive-cover {
@@ -86,38 +87,19 @@
 }
 
 
-/* ISSUE INFORMATION */
+/* ISSUE INFORMATION - PDF LINK ONLY */
 
 .archive-information {
     display: flex;
     flex-direction: column;
     align-items: center;
-    flex: 1;
     width: 100%;
 }
 
-.archive-information h2 {
-    margin: 0 0 12px;
-    font-family: 'Cinzel', Georgia, serif;
-    font-size: 1.35rem;
-    font-weight: 600;
-    color: #183856;
-}
-
-.archive-period {
-    margin: 0 0 12px;
-    font-family: 'Cormorant Garamond', Georgia, serif;
-    font-size: 1.2rem;
-    color: #46545f;
-}
-
+.archive-information h2,
+.archive-period,
 .archive-description {
-    margin: 0 0 22px;
-    font-family: 'Lora', Georgia, serif;
-    font-size: 0.88rem;
-    line-height: 1.6;
-    color: #687681;
-    font-style: italic;
+    display: none;
 }
 
 
@@ -125,12 +107,11 @@
 
 .archive-pdf-link {
     display: inline-block;
-    margin-top: auto;
-    padding: 11px 18px;
+    padding: 10px 14px;
     background-color: #183856;
     color: #ffffff;
     font-family: 'Cinzel', Georgia, serif;
-    font-size: 0.78rem;
+    font-size: 0.75rem;
     font-weight: 600;
     text-align: center;
     text-decoration: none;
@@ -148,18 +129,31 @@
 
 /* TABLET */
 
-@media (max-width: 700px) {
+@media (max-width: 950px) {
 
     .archive-list {
+        grid-template-columns: repeat(3, minmax(0, 1fr));
         gap: 20px;
     }
 
+}
+
+
+/* SMALLER SCREENS */
+
+@media (max-width: 680px) {
+
+    .archive-list {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 16px;
+    }
+
     .archive-card {
-        padding: 20px 14px 24px;
+        padding: 15px 10px 17px;
     }
 
     .archive-cover {
-        max-width: 160px;
+        max-width: 170px;
     }
 
 }
@@ -167,7 +161,7 @@
 
 /* MOBILE */
 
-@media (max-width: 520px) {
+@media (max-width: 420px) {
 
     .archive-main {
         padding: 40px 16px 55px;
@@ -179,23 +173,15 @@
 
     .archive-list {
         grid-template-columns: 1fr;
-        gap: 22px;
+        gap: 20px;
     }
 
     .archive-card {
-        padding: 25px 18px;
+        padding: 20px 15px;
     }
 
     .archive-cover {
         max-width: 190px;
-    }
-
-    .archive-information h2 {
-        font-size: 1.4rem;
-    }
-
-    .archive-period {
-        font-size: 1.2rem;
     }
 
 }
