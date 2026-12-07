@@ -199,6 +199,46 @@
     const resultMessage = document.getElementById("result-message");
 
     let latestIssueData = null;
+
+  
+    async function requestDeletionAccess(email) {
+      requestButton.disabled = true;
+      requestButton.textContent = "Sending...";
+      requestMessage.textContent = "Please wait...";
+
+      try {
+        const response = await fetch(`${API_URL}/deletion-request`, {
+          method: "POST",
+          headers: {
+            "Content-Type": "application/json"
+          },
+          body: JSON.stringify({ email })
+        });
+
+        const result = await response.json();
+
+        if (!response.ok || !result.success) {
+          throw new Error(
+            result.error || "Could not send access link."
+          );
+        }
+
+        requestMessage.textContent =
+          "An access link has been sent to your registered email address.";
+
+        requestForm.reset();
+
+      } catch (error) {
+        requestMessage.textContent =
+          error.message || "An error occurred. Please try again.";
+
+      } finally {
+        requestButton.disabled = false;
+        requestButton.textContent = "Send access link";
+      }
+    }
+
+    
   </script>
 
 </body>
