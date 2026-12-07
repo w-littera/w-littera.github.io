@@ -179,5 +179,27 @@
     </section>
   </main>
 
+  <script>
+    const API_URL =
+      "https://w-littera-api.novaelitterature.workers.dev";
+
+    const statusBox = document.getElementById("status");
+    const withdrawalBox = document.getElementById("withdrawal");
+    const requestBox = document.getElementById("request-access");
+    const requestForm = document.getElementById("access-form");
+    const requestMessage = document.getElementById("request-message");
+    const requestButton = document.getElementById("request-button");
+    const editorEmail = document.getElementById("editor-email");
+    const issuePreview = document.getElementById("issue-preview");
+    const confirmationSection =
+      document.getElementById("confirmation-section");
+    const withdrawalConfirmation =
+      document.getElementById("withdrawal-confirmation");
+    const withdrawButton = document.getElementById("withdraw-button");
+    const resultMessage = document.getElementById("result-message");
+
+    let latestIssueData = null;
+  </script>
+
 </body>
 </html>
