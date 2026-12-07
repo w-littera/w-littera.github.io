@@ -1,0 +1,88 @@
+/* =========================================
+   W-LITTERA - ABOUT PAGE
+   Stiluri specifice paginii About
+   ========================================= */
+
+
+/* MAIN PAGE */
+
+.about-main {
+    flex: 1;
+    width: 100%;
+    background-color: #f4f1eb;
+    color: #263746;
+    padding: 55px 20px 70px;
+}
+
+.about-container {
+    width: 100%;
+    max-width: 950px;
+    margin: 0 auto;
+}
+
+
+/* PAGE HEADING */
+
+.about-heading {
+    text-align: center;
+    margin-bottom: 38px;
+}
+
+.about-heading h1 {
+    font-family: 'Cinzel', Georgia, serif;
+    font-size: 2rem;
+    font-weight: 600;
+    color: #183856;
+    margin: 0;
+}
+
+
+/* ABOUT TEXT */
+
+.about-content {
+    background-color: #ffffff;
+    padding: 38px 45px;
+    border-radius: 4px;
+    box-shadow: 0 2px 10px rgba(0, 0, 0, 0.05);
+}
+
+.about-content p {
+    font-family: 'Lora', Georgia, serif;
+    font-size: 1rem;
+    line-height: 1.9;
+    color: #46545f;
+    text-align: justify;
+    margin: 0 0 24px;
+}
+
+.about-content p:last-child {
+    margin-bottom: 0;
+}
+
+
+/* RESPONSIVE DESIGN */
+
+@media (max-width: 680px) {
+
+    .about-main {
+        padding: 40px 16px 55px;
+    }
+
+    .about-heading {
+        margin-bottom: 28px;
+    }
+
+    .about-heading h1 {
+        font-size: 1.7rem;
+    }
+
+    .about-content {
+        padding: 28px 22px;
+    }
+
+    .about-content p {
+        font-size: 0.96rem;
+        line-height: 1.8;
+    }
+
+}
