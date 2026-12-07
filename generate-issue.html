@@ -602,35 +602,43 @@ async function buildIssuePdfDefinition(issueNumber) {
   }
 
   // FRONT COVER
+
+  // FRONT COVER
   function addCover(content) {
     content.push(
       {
         text: "W-LITTERA",
-        fontSize: 30,
+        fontSize: 34,
         bold: true,
+        color: "#F0D9A5",
         alignment: "center",
-        margin: [0, 180, 0, 25]
+        characterSpacing: 2,
+        margin: [0, 180, 0, 35]
       },
       {
         text: `No. ${issueNumber}`,
-        fontSize: 22,
+        fontSize: 23,
+        color: "#FFFFFF",
         alignment: "center",
-        margin: [0, 10, 0, 20]
+        margin: [0, 10, 0, 22]
       },
       {
         text: `Year ${editorialYear}`,
         fontSize: 18,
+        color: "#F0E8D8",
         alignment: "center",
-        margin: [0, 10, 0, 20]
+        margin: [0, 10, 0, 22]
       },
       {
         text: `${publicationMonth} ${publicationYear}`,
         fontSize: 18,
+        color: "#F0E8D8",
         alignment: "center",
         margin: [0, 10, 0, 0]
       }
     );
   }
+
 
   // AUTHOR AND WORK CONTENT
   function addAuthorContent(content, includeMarkers) {
@@ -898,6 +906,57 @@ addContentsEntries(contentsEntries);
     pageOrientation: "portrait",
     pageMargins: [56.7, 56.7, 56.7, 56.7],
 
+
+    background: function(currentPage, pageSize) {
+
+      if (currentPage !== 1) {
+        return null;
+      }
+
+      const colors = [
+        "#142E49",
+        "#193650",
+        "#1E3D56",
+        "#25475F",
+        "#2D5068",
+        "#365B72",
+        "#40677D",
+        "#4B7387",
+        "#567F91",
+        "#628B9A",
+        "#6E97A3",
+        "#7BA3AD"
+      ];
+
+      const bandHeight = pageSize.height / colors.length;
+
+      const shapes = colors.map((color, index) => ({
+        type: "rect",
+        x: 0,
+        y: index * bandHeight,
+        w: pageSize.width,
+        h: bandHeight + 1,
+        color: color
+      }));
+
+      return {
+        canvas: [
+          ...shapes,
+
+          {
+            type: "rect",
+            x: 28,
+            y: 28,
+            w: pageSize.width - 56,
+            h: pageSize.height - 56,
+            lineColor: "#C6A66B",
+            lineWidth: 1
+          }
+        ]
+      };
+    },
+
+    
     info: {
       title: issueTitle,
       author: "W-LITTERA"
