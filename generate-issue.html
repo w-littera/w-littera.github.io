@@ -610,13 +610,57 @@ async function buildIssuePdfDefinition(issueNumber) {
   // FRONT COVER
 
   // FRONT COVER
-  // FRONT COVER
-  function addCover(content) {
-    content.push({
-      text: "",
-      fontSize: 1
-    });
-  }
+ // FRONT COVER
+function addCover(content) {
+  content.push(
+    {
+      text: "W-LITTERA",
+      fontSize: 38,
+      bold: true,
+      color: "#263746",
+      alignment: "center",
+      characterSpacing: 3,
+      margin: [0, 95, 0, 18]
+    },
+    {
+      text: "An International Literary Review",
+      fontSize: 17,
+      italics: true,
+      color: "#263746",
+      alignment: "center",
+      margin: [0, 0, 0, 16]
+    },
+    {
+      text: "Poetry . Prose . Literature Without Border(s)",
+      fontSize: 11,
+      color: "#9B783D",
+      alignment: "center",
+      margin: [0, 0, 0, 65]
+    },
+    {
+      text: `No. ${issueNumber}`,
+      fontSize: 23,
+      bold: true,
+      color: "#263746",
+      alignment: "center",
+      margin: [0, 0, 0, 12]
+    },
+    {
+      text: `Year ${editorialYear}`,
+      fontSize: 17,
+      color: "#263746",
+      alignment: "center",
+      margin: [0, 0, 0, 10]
+    },
+    {
+      text: `${publicationMonth} ${publicationYear}`,
+      fontSize: 17,
+      color: "#263746",
+      alignment: "center",
+      margin: [0, 0, 0, 0]
+    }
+  );
+}
 
   // AUTHOR AND WORK CONTENT
   function addAuthorContent(content, includeMarkers) {
