@@ -311,6 +311,10 @@
         document.title,
         window.location.pathname
       );
+      
+      withdrawalConfirmation.addEventListener("change", () => {
+      withdrawButton.disabled = !withdrawalConfirmation.checked;
+    });
 
       requestBox.style.display = "none";
       statusBox.style.display = "block";
