@@ -238,6 +238,18 @@
       }
     }
 
+      
+    requestForm.addEventListener("submit", async (event) => {
+      event.preventDefault();
+
+      const email = document
+        .getElementById("editor-email-input")
+        .value
+        .trim();
+
+      await requestDeletionAccess(email);
+    });
+
     
   </script>
 
