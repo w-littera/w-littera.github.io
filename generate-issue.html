@@ -899,24 +899,27 @@ const firstContentsPage = contentsEntries;
   });
 
   function addContentsEntries(entries) {
-    entries.forEach(entry => {
-      finalContent.push({
-        columns: [
-          {
-            text: entry.label,
-            width: "*"
-          },
-          {
-            text: String(entry.page),
-            width: 30,
-            alignment: "right"
-          }
-        ],
-        fontSize: 10,
-        margin: [0, 4, 0, 4]
-      });
+  entries.forEach(entry => {
+    finalContent.push({
+      columns: [
+        {
+          text: entry.label,
+          width: "*",
+          bold: entry.bold || false,
+          italics: entry.italics || false,
+          margin: [entry.indent || 0, 0, 0, 0]
+        },
+        {
+          text: String(entry.page),
+          width: 30,
+          alignment: "right"
+        }
+      ],
+      fontSize: 10,
+      margin: [0, 4, 0, 4]
     });
-  }
+  });
+}
 
  // CONTENTS — ALL ENTRIES
 addContentsEntries(contentsEntries);
