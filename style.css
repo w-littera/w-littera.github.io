@@ -106,6 +106,49 @@ body {
     padding-top: 8.5vh;
 }
 
+/* ISSUE DISPLAY */
+
+.issue-display {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 55px;
+    max-width: 780px;
+    margin: 0 auto;
+    padding: 35px;
+    background-color: #faf9f6;
+    border: 1px solid #e4ded4;
+    border-radius: 5px;
+    box-shadow: 0 4px 14px rgba(24, 56, 86, 0.06);
+}
+
+
+/* IMPORTANT: KEEP HIDDEN CONTENT HIDDEN */
+
+.issue-display[hidden] {
+    display: none !important;
+}
+
+
+/* ISSUE COVER */
+
+.issue-cover-container {
+    flex: 0 0 260px;
+    text-align: center;
+}
+
+
+.issue-cover {
+    display: block;
+    width: 100%;
+    max-width: 260px;
+    height: auto;
+    margin: 0 auto;
+    border: 1px solid #dedbd4;
+    box-shadow: 0 5px 15px rgba(0, 0, 0, 0.13);
+}
+
+
 /* Umbră subtilă sus pentru ca textul alb să fie mereu lizibil */
 .hero-overlay {
     position: absolute;
