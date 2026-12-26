@@ -49,10 +49,10 @@
                 <span class="line"></span>
             </div>
             <br><br>
-            <h1>Current Issue</h1>
+            <h3>Current Issue</h3>
 
                 <p>
-                   <a href="https://w-littera.github.io/current-issue.html"> Explore the latest edition of W-LITTERA.</a>
+                   <a href="https://w-littera.github.io/current-issue.html"> Explore the latest edition of W-LITTERA</a>
                 </p>
 
                    
@@ -79,96 +79,6 @@
             <a href="editor-login.html">Editor Login</a>
         </div>
     </footer>
- <script>
-
-        const API_URL =
-            "https://w-littera-api.novaelitterature.workers.dev";
-
-        const issueStatus =
-            document.getElementById("issue-status");
-
-        const issueDisplay =
-            document.getElementById("issue-display");
-
-
-        async function loadCurrentIssue() {
-
-            try {
-
-                const response = await fetch(
-                    `${API_URL}/public-current-issue`,
-                    { cache: "no-store" }
-                );
-
-                if (!response.ok) {
-                    throw new Error("Current issue request failed.");
-                }
-
-                const data = await response.json();
-
-                if (!data.success) {
-                    throw new Error("Invalid current issue response.");
-                }
-
-                if (!data.issue) {
-
-                    issueStatus.textContent =
-                        "No published issue is available yet.";
-
-                    return;
-                }
-
-                const issue = data.issue;
-
-                const monthName = new Intl.DateTimeFormat(
-                    "en",
-                    { month: "long", timeZone: "UTC" }
-                ).format(
-                    new Date(Date.UTC(
-                        issue.publication_year,
-                        issue.issue_month - 1,
-                        1
-                    ))
-                );
-
-                document.getElementById("issue-title").textContent =
-                    `W-LITTERA No. ${issue.issue_number}`;
-
-                document.getElementById("issue-period").textContent =
-                    `Year ${issue.issue_year} — ${monthName} ${issue.publication_year}`;
-
-                const cover = document.getElementById("issue-cover");
-
-                cover.src = issue.cover_url;
-
-                cover.onerror = () => {
-                    cover.alt = "Issue cover unavailable";
-                    cover.hidden = true;
-                };
-
-                const pdfLink =
-                    document.getElementById("issue-pdf-link");
-
-                pdfLink.href = issue.pdf_url;
-
-                issueStatus.textContent = "";
-                issueDisplay.hidden = false;
-
-            } catch (error) {
-
-                console.error("Current issue loading failed:", error);
-
-                issueStatus.textContent =
-                    "The current issue could not be loaded. Please try again later.";
-
-            }
-
-        }
-
-
-        loadCurrentIssue();
-
-    </script>
 
 </body>
 </html>
